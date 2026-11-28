@@ -24,6 +24,7 @@ public final class ReadAll {
 
     private ReadAgency agencyReader;
     private ReadCalendar calendarReader;
+    private ReadCalendarDates calendarDatesReader;
     private ReadRoutes routeReader;
     private ReadStops stopReader;
     private ReadStopTimes stopTimeReader;
@@ -36,6 +37,7 @@ public final class ReadAll {
     public ReadAll(final File f) {
 	agencyReader = new ReadAgency(f);
 	calendarReader = new ReadCalendar(f);
+	calendarDatesReader = new ReadCalendarDates(f);
 	routeReader = new ReadRoutes(f);
 	stopReader = new ReadStops(f);
 	stopTimeReader = new ReadStopTimes(f);
@@ -59,6 +61,7 @@ public final class ReadAll {
 	System.out.println(stopTimeReader.getStats());
 	System.out.println(stopReader.getStats());
 	System.out.println(calendarReader.getStats());
+	System.out.println(calendarDatesReader.getStats());
     }
 
     /*
