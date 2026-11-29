@@ -23,16 +23,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+import uk.co.petertribble.gtfs.util.SimplePoint;
 
 public final class ReadShapes {
 
     private static final String SHAPES_FILE = "shapes.txt";
 
-    private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
-
     /*
-     * The service_id isn't unique, so we need to accumulate all the
-     * exceptions for each one.
+     * The shape_id isn't unique, we accumulate all the entries for each
+     * one in its GtfsShape.
      */
     private Map<String, GtfsShape> rmap = new HashMap<>();
 
@@ -44,8 +43,8 @@ public final class ReadShapes {
 	final File f1 = f.isDirectory() ? new File(f, SHAPES_FILE) : f;
 	try {
 	    for (final String line : Files.readAllLines(f1.toPath())) {
-		// 5 entries, but we only use 4
-		final String[] pstr = PCSV.split(line, 5);
+		// naive split is faster, no quoted strings here
+		final String[] pstr = line.split(",", 5);
 		if (!"shape_id".equals(pstr[0])) {
 		    // if we've seen the id before, use that, otherwise
 		    // it's a new shape
@@ -106,8 +105,39 @@ public final class ReadShapes {
 	System.out.print(r);
     }
 
+    private void printFullShape(final String name) {
+	GtfsShape shape = rmap.get(name);
+	if (shape == null) {
+	    usage("invalid shape");
+	}
+	System.out.print(shape);
+	// the start point
+	SimplePoint spoint = null;
+	// the current point
+	SimplePoint ppoint = null;
+	double d = 0.0;
+	for (SimplePoint point : shape.getPoints().values()) {
+	    System.out.println(point);
+	    if (ppoint == null) {
+		// first time through, save the start point
+		spoint = point;
+	    } else {
+		double nd = point.distanceFrom(ppoint);
+		d += nd;
+		System.out.println("  distance " + nd + "/" + d);
+	    }
+	    ppoint = point;
+	}
+	double sd = ppoint.distanceFrom(spoint);
+	System.out.println("    separation " + sd);
+	// the directness measure is the ratio of the direct distance
+	// between the end points and the distance travelled, should be
+	// between 0 and 1, with higher values being more direct routes
+	System.out.println("    directness " + sd/d);
+    }
+
     private static void usage() {
-	System.err.println("Usage: ReadShapes [-i id] -d dir");
+	System.err.println("Usage: ReadShapes [-i|-v id] -d dir");
 	System.exit(2);
     }
 
@@ -152,6 +182,7 @@ public final class ReadShapes {
 	 *
 	 * Lowercase arg selects specific instances.
 	 * -i just the given id
+	 * -v just the given id, verbosely
 	 */
 	i = 0;
 	while (i < args.length) {
@@ -161,6 +192,17 @@ public final class ReadShapes {
 			usage("missing id");
 		    }
 		    reader.printShape(args[i + 1]);
+		    i++;
+		    havewhat = true;
+		} else {
+		    usage("missing id");
+		}
+	    } else if ("-v".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing id");
+		    }
+		    reader.printFullShape(args[i + 1]);
 		    i++;
 		    havewhat = true;
 		} else {

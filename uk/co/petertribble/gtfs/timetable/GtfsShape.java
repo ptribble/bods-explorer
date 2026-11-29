@@ -17,6 +17,8 @@ package uk.co.petertribble.gtfs.timetable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
 /**
@@ -48,7 +50,7 @@ public final class GtfsShape {
      * @param lat the latitude of this point
      * @param lon the longitude of this point
      */
-    public void addEntry(String seq, String lat, String lon) {
+    public void addEntry(final String seq, final String lat, final String lon) {
 	points.add(new SimplePoint(seq, lat, lon));
     }
 
@@ -59,6 +61,20 @@ public final class GtfsShape {
      */
     public String getShapeID() {
 	return shape_id;
+    }
+
+    /**
+     * Get the points contained in this shape.
+     *
+     * @return a Map of the points in this shape, sorted according to
+     * their sequence id
+     */
+    public SortedMap<Integer, SimplePoint> getPoints() {
+	SortedMap<Integer, SimplePoint> pmap= new TreeMap<>();
+	for (SimplePoint point : points) {
+	    pmap.put(Integer.parseInt(point.getID()), point);
+	}
+	return pmap;
     }
 
     @Override
