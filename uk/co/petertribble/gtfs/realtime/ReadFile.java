@@ -29,6 +29,9 @@ import com.google.transit.realtime.GtfsRealtime.FeedMessage;
  */
 public final class ReadFile {
 
+    /**
+     * The canonical name of the feed file.
+     */
     private static final String RT_FILE = "gtfsrt.bin";
 
     private static void printAll(final FeedMessage feed) {
@@ -109,6 +112,26 @@ public final class ReadFile {
 	usage();
     }
 
+    /**
+     * Run the main application to read a real time gtfs feed file.
+     *
+     * Supply one of -f, -d, -z to define the source.
+     * The -f argument specifies a file to read.
+     * The -d argument specifies a directory to look in.
+     * The -z argument specifies a zipfile containing the feed file.
+     *
+     * The type of entry can be selected; most entries will be Vehicles.
+     * -A Alerts
+     * -M Trip Modifications
+     * -U Trip Updates
+     * -V Vehicles
+     *
+     * Some instances can filter on specific routes or vehicles.
+     * -r routeid
+     * -v vehicle id
+     *
+     * @param args the inpout arguments
+     */
     public static void main(final String[] args) throws Exception {
 	String fname = null;
 	boolean havewhat = false;
@@ -117,10 +140,6 @@ public final class ReadFile {
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory filename.
-	 *
-	 * If given -f, that's a .bin file
-	 * If given -d, look for the standard .bin in that directory
-	 * If given -z, look for the standard .bin inside that zipfile
 	 */
 	int i = 0;
 	while (i < args.length) {
@@ -181,15 +200,6 @@ public final class ReadFile {
 	/*
 	 * In the second pass we look for what to print. Skip the -f/-d/-z
 	 * we handled earlier.
-	 *
-	 * Uppercase arg selects a type.
-	 * -A Alerts
-	 * -M Trip Modifications
-	 * -U Trip Updates
-	 * -V Vehicles
-	 * Lowercase arg selects specific instances.
-	 * -r routeid
-	 * -v vehicle id
 	 */
 	i = 0;
 	while (i < args.length) {

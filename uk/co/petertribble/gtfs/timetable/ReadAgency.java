@@ -53,14 +53,34 @@ public final class ReadAgency {
 	}
     }
 
+    /**
+     * Get all the agencies.
+     *
+     * @return a List of all agencies
+     */
     public List<GtfsAgency> allAgencies() {
 	return alist;
     }
 
+    /**
+     * Get a given agency.
+     *
+     * @param id the String id of the desired agency
+     *
+     * @return the agency matching the given id, or null if there is no
+     * such agency
+     */
     public GtfsAgency getAgencyById(final String id) {
 	return amap.get(id);
     }
 
+    /**
+     * Get all the agencies whose name matches the requested name.
+     *
+     * @param the name to match
+     *
+     * @return a List of matching agencies
+     */
     public List<GtfsAgency> matchAgenciesByName(final String sname) {
 	final String lname = sname.toLowerCase();
 	final List<GtfsAgency> tlist = new ArrayList<>();
@@ -72,6 +92,11 @@ public final class ReadAgency {
 	return tlist;
     }
 
+    /**
+     * Get some metadata about the agency file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "agency has " + alist.size() + " entries.";
     }

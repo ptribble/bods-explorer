@@ -52,14 +52,32 @@ public final class ReadStops {
 	}
     }
 
+    /**
+     * Get all the stops.
+     *
+     * @return a List of all stops
+     */
     public List<GtfsStop> allStops() {
 	return slist;
     }
 
+    /**
+     * Get a given stop.
+     *
+     * @param id the String id of the desired stop
+     *
+     * @return the stop matching the given id, or null if there is no
+     * such stop
+     */
     public GtfsStop getStopById(final String id) {
 	return smap.get(id);
     }
 
+    /**
+     * Get some metadata about the stops file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "stops has " + slist.size() + " entries.";
     }

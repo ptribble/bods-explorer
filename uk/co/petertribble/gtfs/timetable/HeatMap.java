@@ -34,14 +34,28 @@ public final class HeatMap extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
+    /**
+     * The range of colors that can be represented. As RGB is 0-255
+     * we allow a one-dimensional scale of that size.
+     */
     private static final int COLOR_RANGE = 256;
+
+    /**
+     * An array of colors that values will be mapped to.
+     */
     private Color[] dColor = new Color[COLOR_RANGE];
 
-    /** The current size in cells of the board. */
+    /**
+     * The size in cells of the heatmap.
+     */
     private final int boardSize;
-    /** The current cell size in pixels. */
+    /**
+     * The size in pixels of an indicidual cell.
+     */
     private final int cellSize;
-    /** The gap left between cells as a double. */
+    /**
+     * The gap left between cells as a double.
+     */
     private final double dcellGap;
 
     /**
@@ -88,7 +102,7 @@ public final class HeatMap extends JPanel {
 	setvalues();
     }
 
-    /**
+    /*
      * Calculate the range of the data, then paint.
      */
     private void setvalues() {
@@ -104,8 +118,6 @@ public final class HeatMap extends JPanel {
 		}
 	    }
 	}
-	// System.out.println(vmin);
-	// System.out.println(vmax);
 	repaint();
     }
 

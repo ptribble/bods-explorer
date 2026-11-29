@@ -52,6 +52,11 @@ public final class ReadRoutes {
 	}
     }
 
+    /**
+     * Get all the routes.
+     *
+     * @return a List of all routes
+     */
     public List<GtfsRoute> allRoutes() {
 	return rlist;
     }
@@ -76,10 +81,23 @@ public final class ReadRoutes {
 	return opmap;
     }
 
+    /**
+     * Get a given route.
+     *
+     * @param id the String id of the desired route
+     *
+     * @return the route matching the given id, or null if there is no
+     * such route
+     */
     public GtfsRoute getRouteById(final String id) {
 	return rmap.get(id);
     }
 
+    /**
+     * Get some metadata about the routes file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "routes has " + rlist.size() + " entries.";
     }

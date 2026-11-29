@@ -116,7 +116,7 @@ public final class ReadAll {
      * Prints out departures per hour.
      */
     private void printDeparturesPerHour() {
-	final List<GtfsStopTime> stlist = stopTimeReader.allStops();
+	final List<GtfsStopTime> stlist = stopTimeReader.allStopTimes();
 	final int[] counter = new int[32];
 	for (final GtfsStopTime st : stlist) {
 	    final String s = st.getDeparture();
@@ -133,7 +133,7 @@ public final class ReadAll {
      * Prints out departures per hour, for a given operator.
      */
     private void printDeparturesPerHour(final String opid) {
-	final List<GtfsStopTime> stlist = stopTimeReader.allStops();
+	final List<GtfsStopTime> stlist = stopTimeReader.allStopTimes();
 	final int[] counter = new int[32];
 	for (final GtfsStopTime st : stlist) {
 	    //chain through to get the operator of this trip

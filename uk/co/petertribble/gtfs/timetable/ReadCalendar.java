@@ -52,14 +52,32 @@ public final class ReadCalendar {
 	}
     }
 
+    /**
+     * Get all the calendars.
+     *
+     * @return a List of all calendars
+     */
     public List<GtfsCalendar> allCalendars() {
 	return rlist;
     }
 
+    /**
+     * Get a given calendar.
+     *
+     * @param id the String id of the desired calendar
+     *
+     * @return the calendar matching the given id, or null if there is no
+     * such calendar
+     */
     public GtfsCalendar getCalendar(final String id) {
 	return rmap.get(id);
     }
 
+    /**
+     * Get some metadata about the calendar file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "calendar has " + rlist.size() + " entries.";
     }

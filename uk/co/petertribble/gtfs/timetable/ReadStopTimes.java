@@ -62,14 +62,32 @@ public final class ReadStopTimes {
 	}
     }
 
-    public List<GtfsStopTime> allStops() {
+    /**
+     * Get all the stoptimes.
+     *
+     * @return a List of all stoptimes
+     */
+    public List<GtfsStopTime> allStopTimes() {
 	return slist;
     }
 
-    public List<GtfsStopTime> getStopsForTrip(final String trip) {
+    /**
+     * Get all the stoptimes for a given trip.
+     *
+     * @param trip the name of the desired trip
+     *
+     * @return the List of stoptimes on the given trip, or null if there is no
+     * such trip
+     */
+    public List<GtfsStopTime> getStopTimesForTrip(final String trip) {
 	return smap.get(trip);
     }
 
+    /**
+     * Get some metadata about the stop_times file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "stop_times has " + slist.size() + " entries in "
 	       + smap.size() + " trips.";

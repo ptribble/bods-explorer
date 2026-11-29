@@ -41,9 +41,9 @@ public final class MapStopTimes {
      */
     private Map<String, Integer> accumulate() {
 	final Map<String, Integer> counter = new HashMap<>();
-	for (GtfsStopTime st : stopTimesReader.allStops()) {
+	for (final GtfsStopTime st : stopTimesReader.allStopTimes()) {
 	    final String s = st.getStopID();
-	    Integer ii = (counter.containsKey(s))
+	    Integer ii = counter.containsKey(s)
 		? counter.get(s)
 		: Integer.valueOf(0);
 	    ii++;
@@ -59,11 +59,11 @@ public final class MapStopTimes {
 	final int lsecs = SimpleTimes.toSeconds(ltime);
 	final int hsecs = SimpleTimes.toSeconds(htime);
 	final Map<String, Integer> counter = new HashMap<>();
-	for (GtfsStopTime st : stopTimesReader.allStops()) {
+	for (final GtfsStopTime st : stopTimesReader.allStopTimes()) {
 	    // arrival or departure time?
 	    if (st.departsBetween(lsecs, hsecs)) {
 		final String s = st.getStopID();
-		Integer ii = (counter.containsKey(s))
+		Integer ii = counter.containsKey(s)
 		    ? counter.get(s)
 		    : Integer.valueOf(0);
 		ii++;

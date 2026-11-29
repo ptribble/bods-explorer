@@ -63,14 +63,32 @@ public final class ReadCalendarDates {
 	}
     }
 
+    /**
+     * Get all the calendar dates.
+     *
+     * @return a List of all calendar dates
+     */
     public List<GtfsCalendarDate> allCalendarDates() {
 	return rlist;
     }
 
+    /**
+     * Get the calendar dates for a given if.
+     *
+     * @param id the String id of the desired calendar date
+     *
+     * @return A list of calendar dates matching the given id, or null if
+     * there is no such id
+     */
     public List<GtfsCalendarDate> getCalendarDate(final String id) {
 	return rmap.get(id);
     }
 
+    /**
+     * Get some metadata about the calendar_stats file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "calendar_dates has " + rlist.size() + " exceptions in "
 	    + rmap.size() + " entries.";

@@ -53,8 +53,8 @@ public final class TimeTable {
 	System.out.println("Route " + route
 			   + " is operated by " + routeop.getNAME()
 			   + " with " + tlist.size() + " trips");
-	for (GtfsTrip t : tlist) {
-	    List<GtfsStopTime> stlist = stopTimeReader.getStopsForTrip(t.getTripID());
+	for (final GtfsTrip t : tlist) {
+	    final List<GtfsStopTime> stlist = stopTimeReader.getStopTimesForTrip(t.getTripID());
 	    // work out start time
 	    String tstart = null;
 	    for (final GtfsStopTime st : stlist) {
@@ -86,9 +86,9 @@ public final class TimeTable {
 	System.out.println("Route " + route + " is operated by "
 			   + routeop.getNAME());
 	System.out.println(" has " + tlist.size() + " trips");
-	for (GtfsTrip t : tlist) {
-	    List<GtfsStopTime> stlist = stopTimeReader.getStopsForTrip(t.getTripID());
-	    for (GtfsStopTime st : stlist) {
+	for (final GtfsTrip t : tlist) {
+	    final List<GtfsStopTime> stlist = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	    for (final GtfsStopTime st : stlist) {
 		System.out.println(st.getStopSeq() + " "
 				   + st.getStopID() + " ("
 				   + stopReader.getStopById(st.getStopID()).getName()

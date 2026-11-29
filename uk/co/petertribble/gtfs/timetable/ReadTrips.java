@@ -67,6 +67,11 @@ public final class ReadTrips {
 	}
     }
 
+    /**
+     * Get all the trips.
+     *
+     * @return a List of all trips
+     */
     public List<GtfsTrip> allTrips() {
 	return slist;
     }
@@ -91,14 +96,35 @@ public final class ReadTrips {
 	return routemap;
     }
 
+    /**
+     * Get a given trip.
+     *
+     * @param id the String id of the desired trip
+     *
+     * @return the trip matching the given id, or null if there is no
+     * such trip
+     */
     public GtfsTrip getTripById(final String id) {
 	return smap.get(id);
     }
 
+    /**
+     * Get all trips for a given route.
+     *
+     * @param id the String id of the desired route
+     *
+     * @return the List of trips on the given route, or null if there is no
+     * such route
+     */
     public List<GtfsTrip> getTripsForRoute(final String route) {
 	return rmap.get(route);
     }
 
+    /**
+     * Get some metadata about the trips file.
+     *
+     * @return a description of this file
+     */
     public String getStats() {
 	return "trips has " + slist.size() + " entries in "
 	       + rmap.size() + " routes.";

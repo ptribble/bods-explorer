@@ -98,7 +98,7 @@ public final class SimplePoint {
     }
 
     /**
-     * Calculate the distance, in metres, betwnn this SimplePoint and
+     * Calculate the distance, in metres, between this SimplePoint and
      * another SimplePoint.
      *
      * @param sp another SimplePoint to measure the distance from.

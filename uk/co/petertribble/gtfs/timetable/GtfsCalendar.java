@@ -88,7 +88,7 @@ public final class GtfsCalendar {
     }
 
     public String daysRunning() {
-	StringBuilder sb = new StringBuilder();
+	final StringBuilder sb = new StringBuilder();
 	if (monday) {
 	    sb.append("Mo");
 	}

@@ -37,10 +37,14 @@ public final class SimpleTimes {
      * This method does not bound the values to be within the normal
      * range. In particular, HH could be over 24 to represent the
      * following day.
+     *
+     * @param s the input time writen as HH:MM or HH:MM:SS
+     *
+     * @return the number of seconds since the start of the day
      */
     public static int toSeconds(final String s) {
 	int secs = -1;
-	String[] scomps = s.split(":");
+	final String[] scomps = s.split(":");
 	if (scomps.length == 2) {
 	    secs = SECPERHOUR * Integer.parseInt(scomps[0])
 		+ SECPERMIN * Integer.parseInt(scomps[1]);
