@@ -38,7 +38,7 @@ public final class SimpleTimes {
      * range. In particular, HH could be over 24 to represent the
      * following day.
      *
-     * @param s the input time writen as HH:MM or HH:MM:SS
+     * @param s the input time written as HH:MM or HH:MM:SS
      *
      * @return the number of seconds since the start of the day
      */

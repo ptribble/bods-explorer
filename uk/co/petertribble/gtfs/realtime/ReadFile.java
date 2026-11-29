@@ -130,7 +130,7 @@ public final class ReadFile {
      * -r routeid
      * -v vehicle id
      *
-     * @param args the inpout arguments
+     * @param args the command arguments
      */
     public static void main(final String[] args) throws Exception {
 	String fname = null;
