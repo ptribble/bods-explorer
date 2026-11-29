@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
 public final class ReadShapes {
@@ -67,7 +66,7 @@ public final class ReadShapes {
      * @return a List of all shapes
      */
     public List<GtfsShape> allShapes() {
-	return new ArrayList<GtfsShape>(rmap.values());
+	return new ArrayList<>(rmap.values());
     }
 
     /**
@@ -106,7 +105,7 @@ public final class ReadShapes {
     }
 
     private void printFullShape(final String name) {
-	GtfsShape shape = rmap.get(name);
+	final GtfsShape shape = rmap.get(name);
 	if (shape == null) {
 	    usage("invalid shape");
 	}
@@ -116,24 +115,24 @@ public final class ReadShapes {
 	// the current point
 	SimplePoint ppoint = null;
 	double d = 0.0;
-	for (SimplePoint point : shape.getPoints().values()) {
+	for (final SimplePoint point : shape.getPoints().values()) {
 	    System.out.println(point);
 	    if (ppoint == null) {
 		// first time through, save the start point
 		spoint = point;
 	    } else {
-		double nd = point.distanceFrom(ppoint);
+		final double nd = point.distanceFrom(ppoint);
 		d += nd;
 		System.out.println("  distance " + nd + "/" + d);
 	    }
 	    ppoint = point;
 	}
-	double sd = ppoint.distanceFrom(spoint);
+	final double sd = ppoint.distanceFrom(spoint);
 	System.out.println("    separation " + sd);
 	// the directness measure is the ratio of the direct distance
 	// between the end points and the distance travelled, should be
 	// between 0 and 1, with higher values being more direct routes
-	System.out.println("    directness " + sd/d);
+	System.out.println("    directness " + sd / d);
     }
 
     private static void usage() {

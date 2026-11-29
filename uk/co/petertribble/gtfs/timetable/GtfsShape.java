@@ -70,8 +70,8 @@ public final class GtfsShape {
      * their sequence id
      */
     public SortedMap<Integer, SimplePoint> getPoints() {
-	SortedMap<Integer, SimplePoint> pmap= new TreeMap<>();
-	for (SimplePoint point : points) {
+	final SortedMap<Integer, SimplePoint> pmap = new TreeMap<>();
+	for (final SimplePoint point : points) {
 	    pmap.put(Integer.parseInt(point.getID()), point);
 	}
 	return pmap;
