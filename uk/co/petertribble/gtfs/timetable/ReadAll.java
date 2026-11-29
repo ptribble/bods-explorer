@@ -26,6 +26,7 @@ public final class ReadAll {
     private ReadCalendar calendarReader;
     private ReadCalendarDates calendarDatesReader;
     private ReadRoutes routeReader;
+    private ReadShapes shapeReader;
     private ReadStops stopReader;
     private ReadStopTimes stopTimeReader;
     private ReadTrips tripReader;
@@ -39,6 +40,7 @@ public final class ReadAll {
 	calendarReader = new ReadCalendar(f);
 	calendarDatesReader = new ReadCalendarDates(f);
 	routeReader = new ReadRoutes(f);
+	shapeReader = new ReadShapes(f);
 	stopReader = new ReadStops(f);
 	stopTimeReader = new ReadStopTimes(f);
 	tripReader = new ReadTrips(f);
@@ -60,6 +62,7 @@ public final class ReadAll {
 	}
 	System.out.println(stopTimeReader.getStats());
 	System.out.println(stopReader.getStats());
+	System.out.println(shapeReader.getStats());
 	System.out.println(calendarReader.getStats());
 	System.out.println(calendarDatesReader.getStats());
     }

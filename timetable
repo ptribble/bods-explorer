@@ -134,6 +134,9 @@ case $1 in
     route*)
 	MYCLASS="ReadRoutes"
 	;;
+    shape*)
+	MYCLASS="ReadShapes"
+	;;
     stop|stops*)
 	MYCLASS="ReadStops"
 	;;

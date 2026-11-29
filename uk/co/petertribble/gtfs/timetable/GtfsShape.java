@@ -1,0 +1,75 @@
+/*
+ * SPDX-License-Identifier: CDDL-1.0
+ *
+ * This file and its contents are supplied under the terms of the
+ * Common Development and Distribution License ("CDDL"), version 1.0.
+ * You may only use this file in accordance with the terms of version
+ * 1.0 of the CDDL.
+ *
+ * A full copy of the text of the CDDL should have accompanied this
+ * source. A copy of the CDDL is also available via the Internet at
+ * http://www.illumos.org/license/CDDL.
+ *
+ * Copyright 2026 Peter C. Tribble
+ */
+
+package uk.co.petertribble.gtfs.timetable;
+
+import java.util.ArrayList;
+import java.util.List;
+import uk.co.petertribble.gtfs.util.SimplePoint;
+
+/**
+ * Represents a shape.
+ *
+ * The bods data I have seen doesn't include a shape_dist_traveled,
+ * so we ignore that for now. We then represent a shape as a list
+ * of points.
+ */
+public final class GtfsShape {
+
+    private final String shape_id;
+
+    private List<SimplePoint> points = new ArrayList<>();
+
+    /**
+     * Create a new GtfsShape.
+     *
+     * @param sid the id of this shape
+     */
+    public GtfsShape(final String sid) {
+	shape_id = stripquotes(sid);
+    }
+
+    /**
+     * Add an entry, which has latitude, longitude, and a sequence id.
+     *
+     * @param seq the sequence of the point within this shape
+     * @param lat the latitude of this point
+     * @param lon the longitude of this point
+     */
+    public void addEntry(String seq, String lat, String lon) {
+	points.add(new SimplePoint(seq, lat, lon));
+    }
+
+    /**
+     * Get this shape's id.
+     *
+     * @return the id of this shape
+     */
+    public String getShapeID() {
+	return shape_id;
+    }
+
+    @Override
+    public String toString() {
+	return shape_id + "\n";
+    }
+
+    /*
+     * Helper to strip quotes from the incoming strings.
+     */
+    private String stripquotes(final String instring) {
+	return instring.replace("\"", "");
+    }
+}

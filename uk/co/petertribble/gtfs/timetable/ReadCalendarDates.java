@@ -32,7 +32,7 @@ public final class ReadCalendarDates {
 
     private List<GtfsCalendarDate> rlist = new ArrayList<>();
     /*
-     * The service_id isn't unique, so we need to accumultae all the
+     * The service_id isn't unique, so we need to accumulate all the
      * exceptions for each one.
      */
     private Map<String, List<GtfsCalendarDate>> rmap = new HashMap<>();
@@ -73,7 +73,7 @@ public final class ReadCalendarDates {
     }
 
     /**
-     * Get the calendar dates for a given if.
+     * Get the calendar dates for a given id.
      *
      * @param id the String id of the desired calendar date
      *
