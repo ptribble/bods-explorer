@@ -146,6 +146,9 @@ case $1 in
     trip*)
 	MYCLASS="ReadTrips"
 	;;
+    mapshape*)
+	MYCLASS="MapShape"
+	;;
     mapstops*)
 	MYCLASS="MapStops"
 	;;

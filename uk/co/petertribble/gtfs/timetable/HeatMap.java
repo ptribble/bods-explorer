@@ -28,7 +28,7 @@ import java.awt.geom.Rectangle2D;
 import javax.swing.JPanel;
 
 /**
- * The main board for pctlife.
+ * The main panel to show a heat map.
  */
 public final class HeatMap extends JPanel {
 
