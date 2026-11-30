@@ -129,14 +129,49 @@ public final class ReadShapes {
 	}
 	final double sd = ppoint.distanceFrom(spoint);
 	System.out.println("    separation " + sd);
-	// the directness measure is the ratio of the direct distance
-	// between the end points and the distance travelled, should be
-	// between 0 and 1, with higher values being more direct routes
+	/*
+	 * the directness measure is the ratio of the direct distance
+	 * between the end points and the distance travelled, should be
+	 * between 0 and 1, with higher values being more direct routes
+	 */
 	System.out.println("    directness " + sd / d);
     }
 
+    private void printDirectness() {
+	for (final GtfsShape r : rmap.values()) {
+	    printDirectness(r);
+	}
+    }
+
+    private void printDirectness(final GtfsShape shape) {
+	// the start point
+	SimplePoint spoint = null;
+	// the current point
+	SimplePoint ppoint = null;
+	double d = 0.0;
+	for (final SimplePoint point : shape.getPoints().values()) {
+	    if (ppoint == null) {
+		// first time through, save the start point
+		spoint = point;
+	    } else {
+		d += point.distanceFrom(ppoint);
+	    }
+	    ppoint = point;
+	}
+	final double sd = ppoint.distanceFrom(spoint);
+	/*
+	 * the directness measure is the ratio of the direct distance
+	 * between the end points and the distance travelled, should be
+	 * between 0 and 1, with higher values being more direct routes
+	 *
+	 * Produce a list that can be processed and graphed.
+	 * id, length, directness
+	 */
+	System.out.println(shape.getShapeID() + " " + d + " " + sd / d);
+    }
+
     private static void usage() {
-	System.err.println("Usage: ReadShapes [-i|-v id] -d dir");
+	System.err.println("Usage: ReadShapes [-i|-v id|-V] -d dir");
 	System.exit(2);
     }
 
@@ -182,6 +217,7 @@ public final class ReadShapes {
 	 * Lowercase arg selects specific instances.
 	 * -i just the given id
 	 * -v just the given id, verbosely
+	 * -V all directness measures
 	 */
 	i = 0;
 	while (i < args.length) {
@@ -207,6 +243,9 @@ public final class ReadShapes {
 		} else {
 		    usage("missing id");
 		}
+	    } else if ("-V".equals(args[i])) {
+		reader.printDirectness();
+		havewhat = true;
 	    } else if ("-d".equals(args[i])) {
 		i++;
 	    }

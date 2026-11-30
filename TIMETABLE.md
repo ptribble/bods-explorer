@@ -62,3 +62,15 @@ To produce a heat map of stop times (essentially, service frequency) in
 a given area
 
 ./timetable -R east_anglia -D 20261123 mapstoptimes -y 52.1 -Y 52.3 -x -0.05 -X 0.35 -G
+
+To generate a measure of how direct routes are (the ratio of the distance
+between start and end points and the total distance travelled)
+
+./timetable -R east_anglia -D 20261123 shape -V > /tmp/direct.txt
+
+The distribution of the directness measure so generated can then be
+plotted with, for example, ploticus
+
+pl -prefab dist x=3 binsize=0.02 barwidth=0.07 data=/tmp/direct.txt
+
+The spike at zero is due to circular routes.
