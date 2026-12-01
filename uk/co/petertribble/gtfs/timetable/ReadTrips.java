@@ -34,6 +34,10 @@ public final class ReadTrips {
      */
     private static final String TRIPS_FILE = "trips.txt";
 
+    /**
+     * This regex will handle a csv file with entries that have embedded
+     * commas inside quotes.
+     */
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsTrip> slist = new ArrayList<>();

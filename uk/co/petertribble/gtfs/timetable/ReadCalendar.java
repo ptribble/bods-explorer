@@ -34,6 +34,10 @@ public final class ReadCalendar {
      */
     private static final String CALENDAR_FILE = "calendar.txt";
 
+    /**
+     * This regex will handle a csv file with entries that have embedded
+     * commas inside quotes.
+     */
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsCalendar> rlist = new ArrayList<>();

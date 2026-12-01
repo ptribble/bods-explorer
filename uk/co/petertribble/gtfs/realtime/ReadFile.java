@@ -131,6 +131,8 @@ public final class ReadFile {
      * -v vehicle id
      *
      * @param args the command arguments
+     *
+     * @throws Exception if reading the feed fails
      */
     public static void main(final String[] args) throws Exception {
 	String fname = null;

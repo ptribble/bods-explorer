@@ -34,6 +34,10 @@ public final class ReadAgency {
      */
     private static final String AGENCY_FILE = "agency.txt";
 
+    /**
+     * This regex will handle a csv file with entries that have embedded
+     * commas inside quotes.
+     */
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsAgency> alist = new ArrayList<>();

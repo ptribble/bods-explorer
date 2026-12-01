@@ -34,6 +34,10 @@ public final class ReadStopTimes {
      */
     private static final String STOPTIMES_FILE = "stop_times.txt";
 
+    /**
+     * This regex will handle a csv file with entries that have embedded
+     * commas inside quotes.
+     */
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsStopTime> slist = new ArrayList<>();

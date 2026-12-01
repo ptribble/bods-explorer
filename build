@@ -38,7 +38,7 @@ package)
 javadoc)
 	rm -fr javadoc
 	mkdir javadoc
-	javadoc -classpath "$BUILDJARS:." -Xdoclint:all -d javadoc uk.co.petertribble.gtfs.realtime
+	javadoc -classpath "$BUILDJARS:." -Xdoclint:all -d javadoc uk.co.petertribble.gtfs.realtime uk.co.petertribble.gtfs.timetable uk.co.petertribble.gtfs.util
 	exit 0
 	;;
 pmd)
