@@ -23,6 +23,8 @@ import java.util.zip.ZipFile;
 
 import com.google.transit.realtime.GtfsRealtime.FeedEntity;
 import com.google.transit.realtime.GtfsRealtime.FeedMessage;
+import com.google.transit.realtime.GtfsRealtime.Position;
+import uk.co.petertribble.gtfs.util.SimplePoint;
 
 /**
  * Print out the contents of a gtfs-rt file.
@@ -72,6 +74,18 @@ public final class ReadFile {
 	}
     }
 
+    private static void printVehiclePositions(final FeedMessage feed) {
+	for (final FeedEntity entity : feed.getEntityList()) {
+	    if (entity.hasVehicle()) {
+		if (entity.getVehicle().hasPosition()) {
+		    final Position p = entity.getVehicle().getPosition();
+		    final SimplePoint sp = new SimplePoint("a", (double) p.getLatitude(), (double) p.getLongitude());
+		    System.out.println(sp);
+		}
+	    }
+	}
+    }
+
     private static void printVehicles(final FeedMessage feed,
 				      final String route) {
 	for (final FeedEntity entity : feed.getEntityList()) {
@@ -103,7 +117,7 @@ public final class ReadFile {
     }
 
     private static void usage() {
-	System.err.println("Usage: ReadFile [-V|-A|-U|-M|-r route|-v id] -d|-f|-z file");
+	System.err.println("Usage: ReadFile [-V|-A|-U|-M|-p|-r route|-v id] -d|-f|-z file");
 	System.exit(2);
     }
 
@@ -129,6 +143,7 @@ public final class ReadFile {
      * <p>Some instances can filter on specific routes or vehicles.
      * -r routeid
      * -v vehicle id
+     * -p just positions
      *
      * @param args the command arguments
      *
@@ -216,6 +231,9 @@ public final class ReadFile {
 		havewhat = true;
 	    } else if ("-V".equals(args[i])) {
 		printVehicles(feed);
+		havewhat = true;
+	    } else if ("-p".equals(args[i])) {
+		printVehiclePositions(feed);
 		havewhat = true;
 	    } else if ("-r".equals(args[i])) {
 		if (i + 1 < args.length) {
