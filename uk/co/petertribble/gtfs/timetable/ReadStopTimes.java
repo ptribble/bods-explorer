@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Read the stop_times.txt file.
+ */
 public final class ReadStopTimes {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String STOPTIMES_FILE = "stop_times.txt";
 
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
@@ -77,7 +83,7 @@ public final class ReadStopTimes {
      * @param trip the name of the desired trip
      *
      * @return the List of stoptimes on the given trip, or null if there is no
-     * such trip
+     *     such trip
      */
     public List<GtfsStopTime> getStopTimesForTrip(final String trip) {
 	return smap.get(trip);

@@ -171,7 +171,7 @@ public final class GtfsStopTime {
     }
 
     public boolean isExactTime() {
-	return timepoint.equals("1");
+	return "1".equals(timepoint);
     }
 
     @Override

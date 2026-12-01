@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Read the stops.txt file.
+ */
 public final class ReadStops {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String STOPS_FILE = "stops.txt";
 
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
@@ -67,7 +73,7 @@ public final class ReadStops {
      * @param id the String id of the desired stop
      *
      * @return the stop matching the given id, or null if there is no
-     * such stop
+     *     such stop
      */
     public GtfsStop getStopById(final String id) {
 	return smap.get(id);

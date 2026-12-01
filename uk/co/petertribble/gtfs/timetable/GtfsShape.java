@@ -24,7 +24,7 @@ import uk.co.petertribble.gtfs.util.SimplePoint;
 /**
  * Represents a shape.
  *
- * The bods data I have seen doesn't include a shape_dist_traveled,
+ * <p>The bods data I have seen doesn't include a shape_dist_traveled,
  * so we ignore that for now. We then represent a shape as a list
  * of points.
  */
@@ -67,7 +67,7 @@ public final class GtfsShape {
      * Get the points contained in this shape.
      *
      * @return a Map of the points in this shape, sorted according to
-     * their sequence id
+     *     their sequence id
      */
     public SortedMap<Integer, SimplePoint> getPoints() {
 	final SortedMap<Integer, SimplePoint> pmap = new TreeMap<>();

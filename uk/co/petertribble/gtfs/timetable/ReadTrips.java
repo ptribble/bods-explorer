@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Read the trips.txt file.
+ */
 public final class ReadTrips {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String TRIPS_FILE = "trips.txt";
 
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
@@ -102,7 +108,7 @@ public final class ReadTrips {
      * @param id the String id of the desired trip
      *
      * @return the trip matching the given id, or null if there is no
-     * such trip
+     *     such trip
      */
     public GtfsTrip getTripById(final String id) {
 	return smap.get(id);
@@ -111,10 +117,10 @@ public final class ReadTrips {
     /**
      * Get all trips for a given route.
      *
-     * @param id the String id of the desired route
+     * @param route the String id of the desired route
      *
      * @return the List of trips on the given route, or null if there is no
-     * such route
+     *     such route
      */
     public List<GtfsTrip> getTripsForRoute(final String route) {
 	return rmap.get(route);

@@ -34,7 +34,7 @@ public final class SimpleTimes {
      * Convert a time written in the form HH:MM or HH:MM:SS to an int
      * that is the number of seconds since the start of day.
      *
-     * This method does not bound the values to be within the normal
+     * <p>This method does not bound the values to be within the normal
      * range. In particular, HH could be over 24 to represent the
      * following day.
      *

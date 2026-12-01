@@ -17,6 +17,9 @@ package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
 
+/**
+ * Plots a map of a given shape.
+ */
 public final class MapShape {
 
     private ReadShapes shapeReader;

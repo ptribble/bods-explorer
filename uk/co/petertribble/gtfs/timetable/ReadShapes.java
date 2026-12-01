@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
+/**
+ * Read the shapes.txt file.
+ */
 public final class ReadShapes {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String SHAPES_FILE = "shapes.txt";
 
     /*
@@ -74,8 +80,7 @@ public final class ReadShapes {
      *
      * @param id the String id of the desired shape
      *
-     * @return the shape matching the given id, or null if
-     * there is no such id
+     * @return the shape matching the given id, or null if there is no such id
      */
     public GtfsShape getShape(final String id) {
 	return rmap.get(id);

@@ -19,6 +19,9 @@ import java.io.File;
 
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
+/**
+ * Creates a heat map of stop locations.
+ */
 public final class MapStops {
 
     private ReadStops stopReader;
@@ -97,8 +100,8 @@ public final class MapStops {
     }
 
     private void printStop(final GtfsStop s) {
-	final SimplePoint sp =
-	    new SimplePoint(s.getID(), s.getLat(), s.getLon());
+	final SimplePoint sp
+	    = new SimplePoint(s.getID(), s.getLat(), s.getLon());
 	System.out.println(sp);
     }
 

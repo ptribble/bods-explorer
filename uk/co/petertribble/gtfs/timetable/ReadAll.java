@@ -20,6 +20,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
+/**
+ * Read all the data files, and access some statistics.
+ */
 public final class ReadAll {
 
     private ReadAgency agencyReader;
@@ -139,11 +142,10 @@ public final class ReadAll {
 	final List<GtfsStopTime> stlist = stopTimeReader.allStopTimes();
 	final int[] counter = new int[32];
 	for (final GtfsStopTime st : stlist) {
-	    //chain through to get the operator of this trip
+	    // chain through to get the operator of this trip
 	    final GtfsTrip ntrip = tripReader.getTripById(st.getTripID());
 	    final GtfsRoute nroute = routeReader.getRouteById(ntrip.getRouteID());
 	    final String ropid = nroute.getOPID();
-	    //
 	    if (opid.equals(ropid)) {
 		final String s = st.getDeparture();
 		final String s2 = s.substring(0, s.indexOf(':'));

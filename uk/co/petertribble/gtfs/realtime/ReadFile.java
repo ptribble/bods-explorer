@@ -40,7 +40,7 @@ public final class ReadFile {
 	}
     }
 
-   private static void printAlert(final FeedMessage feed) {
+    private static void printAlert(final FeedMessage feed) {
 	for (final FeedEntity entity : feed.getEntityList()) {
 	    if (entity.hasAlert()) {
 		System.out.println(entity.getAlert());
@@ -64,7 +64,7 @@ public final class ReadFile {
 	}
     }
 
-   private static void printVehicles(final FeedMessage feed) {
+    private static void printVehicles(final FeedMessage feed) {
 	for (final FeedEntity entity : feed.getEntityList()) {
 	    if (entity.hasVehicle()) {
 		System.out.println(entity.getVehicle());
@@ -115,18 +115,18 @@ public final class ReadFile {
     /**
      * Run the main application to read a real time gtfs feed file.
      *
-     * Supply one of -f, -d, -z to define the source.
+     * <p>Supply one of -f, -d, -z to define the source.
      * The -f argument specifies a file to read.
      * The -d argument specifies a directory to look in.
      * The -z argument specifies a zipfile containing the feed file.
      *
-     * The type of entry can be selected; most entries will be Vehicles.
+     * <p>The type of entry can be selected; most entries will be Vehicles.
      * -A Alerts
      * -M Trip Modifications
      * -U Trip Updates
      * -V Vehicles
      *
-     * Some instances can filter on specific routes or vehicles.
+     * <p>Some instances can filter on specific routes or vehicles.
      * -r routeid
      * -v vehicle id
      *

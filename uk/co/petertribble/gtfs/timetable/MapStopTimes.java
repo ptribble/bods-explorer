@@ -22,6 +22,9 @@ import java.util.Map;
 import uk.co.petertribble.gtfs.util.SimplePoint;
 import uk.co.petertribble.gtfs.util.SimpleTimes;
 
+/**
+ * Creates a heat map of bus stops weighted by service usage.
+ */
 public final class MapStopTimes {
 
     private ReadStops stopReader;
@@ -96,7 +99,7 @@ public final class MapStopTimes {
 	final double dy2 = sp2.getY();
 	final double dx1 = sp1.getX();
 	final double dx2 = sp2.getX();
-	final Map<String, Integer> scount = (stime == null && etime ==  null)
+	final Map<String, Integer> scount = (stime == null && etime == null)
 	    ? accumulate()
 	    : accumulate(stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
@@ -129,7 +132,7 @@ public final class MapStopTimes {
 	// make more flexible later
 	final int irange = 128;
 	final int[][] values = new int[128][128];
-	final Map<String, Integer> scount = (stime == null && etime ==  null)
+	final Map<String, Integer> scount = (stime == null && etime == null)
 	    ? accumulate()
 	    : accumulate(stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
@@ -154,8 +157,8 @@ public final class MapStopTimes {
     }
 
     private void printStop(final GtfsStop s) {
-	final SimplePoint sp =
-	    new SimplePoint(s.getID(), s.getLat(), s.getLon());
+	final SimplePoint sp
+	    = new SimplePoint(s.getID(), s.getLat(), s.getLon());
 	System.out.println(sp);
     }
 

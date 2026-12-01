@@ -70,7 +70,7 @@ public final class ShapeMap extends JPanel {
      * The map is assumed to be square
      *
      * @param nboardSize the size of the board
-     * @param nshape the shape to draw a map of     
+     * @param nshape the shape to draw a map of
      */
     public ShapeMap(final int nboardSize, final GtfsShape nshape) {
 	super();

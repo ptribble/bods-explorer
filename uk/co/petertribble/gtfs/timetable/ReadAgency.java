@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Read the agency.txt file.
+ */
 public final class ReadAgency {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String AGENCY_FILE = "agency.txt";
 
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
@@ -68,7 +74,7 @@ public final class ReadAgency {
      * @param id the String id of the desired agency
      *
      * @return the agency matching the given id, or null if there is no
-     * such agency
+     *     such agency
      */
     public GtfsAgency getAgencyById(final String id) {
 	return amap.get(id);
@@ -77,7 +83,7 @@ public final class ReadAgency {
     /**
      * Get all the agencies whose name matches the requested name.
      *
-     * @param the name to match
+     * @param sname the name to match
      *
      * @return a List of matching agencies
      */

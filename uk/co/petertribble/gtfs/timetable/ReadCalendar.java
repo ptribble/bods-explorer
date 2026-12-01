@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Read the calendar.txt file.
+ */
 public final class ReadCalendar {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String CALENDAR_FILE = "calendar.txt";
 
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
@@ -67,7 +73,7 @@ public final class ReadCalendar {
      * @param id the String id of the desired calendar
      *
      * @return the calendar matching the given id, or null if there is no
-     * such calendar
+     *     such calendar
      */
     public GtfsCalendar getCalendar(final String id) {
 	return rmap.get(id);

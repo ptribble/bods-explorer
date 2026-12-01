@@ -24,8 +24,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Read the routes.txt file.
+ */
 public final class ReadRoutes {
 
+    /**
+     * The canonical name of the file.
+     */
     private static final String ROUTES_FILE = "routes.txt";
 
     private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
@@ -87,7 +93,7 @@ public final class ReadRoutes {
      * @param id the String id of the desired route
      *
      * @return the route matching the given id, or null if there is no
-     * such route
+     *     such route
      */
     public GtfsRoute getRouteById(final String id) {
 	return rmap.get(id);

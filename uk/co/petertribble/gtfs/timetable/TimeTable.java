@@ -18,6 +18,9 @@ package uk.co.petertribble.gtfs.timetable;
 import java.io.File;
 import java.util.List;
 
+/**
+ * Creates timetable information.
+ */
 public final class TimeTable {
 
     private ReadAgency agencyReader;
