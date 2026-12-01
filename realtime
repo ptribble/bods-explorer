@@ -26,7 +26,7 @@ esac
 CLASSDIR=uk.co.petertribble.gtfs.realtime
 case $1 in
     display)
-	MYCLASS="ReadFile"
+	MYCLASS="ReadRealTime"
 	;;
     *)
 	echo "ERROR: invalid option"
