@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 /**
@@ -89,8 +91,12 @@ public final class ReadStopTimes {
      * @return the List of stoptimes on the given trip, or null if there is no
      *     such trip
      */
-    public List<GtfsStopTime> getStopTimesForTrip(final String trip) {
-	return smap.get(trip);
+    public SortedMap<Integer, GtfsStopTime> getStopTimesForTrip(final String trip) {
+	final SortedMap<Integer, GtfsStopTime> pmap = new TreeMap<>();
+	for (final GtfsStopTime st : smap.get(trip)) {
+	    pmap.put(Integer.parseInt(st.getStopSeq()), st);
+	}
+	return pmap;
     }
 
     /**

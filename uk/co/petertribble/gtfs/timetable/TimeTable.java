@@ -17,6 +17,7 @@ package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
 import java.util.List;
+import java.util.SortedMap;
 
 /**
  * Creates timetable information.
@@ -57,14 +58,11 @@ public final class TimeTable {
 			   + " is operated by " + routeop.getNAME()
 			   + " with " + tlist.size() + " trips");
 	for (final GtfsTrip t : tlist) {
-	    final List<GtfsStopTime> stlist = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	    final SortedMap<Integer, GtfsStopTime> stmap = stopTimeReader.getStopTimesForTrip(t.getTripID());
 	    // work out start time
-	    String tstart = null;
-	    for (final GtfsStopTime st : stlist) {
-		if ("0".equals(st.getStopSeq())) {
-		    tstart = st.getDeparture();
-		}
-	    }
+	    final GtfsStopTime st1 = stmap.get(stmap.firstKey());
+	    final String tstart = st1.getDeparture();
+
 	    final GtfsCalendar calid = calendarReader.getCalendar(t.getServiceID());
 	    final String sdays = calid == null ? "" : " on " + calid.daysRunning();
 	    System.out.println("  Service " + r.getShortName()
@@ -72,7 +70,7 @@ public final class TimeTable {
 			       + " to " + t.getHeadsign()
 			       + sdays
 			       + " at " + tstart
-			       + " has " + stlist.size() + " stops");
+			       + " has " + stmap.size() + " stops");
 	}
     }
 
@@ -90,8 +88,8 @@ public final class TimeTable {
 			   + routeop.getNAME());
 	System.out.println(" has " + tlist.size() + " trips");
 	for (final GtfsTrip t : tlist) {
-	    final List<GtfsStopTime> stlist = stopTimeReader.getStopTimesForTrip(t.getTripID());
-	    for (final GtfsStopTime st : stlist) {
+	    final SortedMap<Integer, GtfsStopTime> stmap = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	    for (final GtfsStopTime st : stmap.values()) {
 		System.out.println(st.getStopSeq() + " "
 				   + st.getStopID() + " ("
 				   + stopReader.getStopById(st.getStopID()).getName()

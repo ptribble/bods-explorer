@@ -77,6 +77,30 @@ public final class GtfsShape {
 	return pmap;
     }
 
+    /**
+     * Calculate the length of this shape, by adding up the lengths
+     * of all the segments it contains.
+     *
+     * @return the length of this shape in metres
+     */
+    public double getLength() {
+	// the start point
+	SimplePoint spoint = null;
+	// the current point
+	SimplePoint ppoint = null;
+	double d = 0.0;
+	for (final SimplePoint point : getPoints().values()) {
+	    if (ppoint == null) {
+		// first time through, save the start point
+		spoint = point;
+	    } else {
+		d += point.distanceFrom(ppoint);
+	    }
+	    ppoint = point;
+	}
+	return d;
+    }
+
     @Override
     public String toString() {
 	return shape_id + "\n";

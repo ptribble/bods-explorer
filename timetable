@@ -158,6 +158,9 @@ case $1 in
     timetable*)
 	MYCLASS="TimeTable"
 	;;
+    speed*)
+	MYCLASS="TripSpeed"
+	;;
     *)
 	echo "ERROR: invalid option"
 	usage
