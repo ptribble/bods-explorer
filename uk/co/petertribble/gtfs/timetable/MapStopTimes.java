@@ -58,7 +58,8 @@ public final class MapStopTimes {
     /*
      * Accumulate the number of times a stop is used between the given times.
      */
-    private Map<String, Integer> accumulate(final String ltime, final String htime) {
+    private Map<String, Integer> accumulate(final String ltime,
+					    final String htime) {
 	final int lsecs = SimpleTimes.toSeconds(ltime);
 	final int hsecs = SimpleTimes.toSeconds(htime);
 	final Map<String, Integer> counter = new HashMap<>();
@@ -103,7 +104,9 @@ public final class MapStopTimes {
 	    ? accumulate()
 	    : accumulate(stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = new SimplePoint(s.getID(), s.getLat(), s.getLon());
+	    final SimplePoint sp = new SimplePoint(s.getID(),
+						   s.getLat(),
+						   s.getLon());
 	    if (sp.getY() > dy1 && sp.getY() < dy2
 		    && sp.getX() > dx1 && sp.getX() < dx2) {
 		if (scount.containsKey(s.getID())) {
@@ -136,11 +139,15 @@ public final class MapStopTimes {
 	    ? accumulate()
 	    : accumulate(stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = new SimplePoint(s.getID(), s.getLat(), s.getLon());
+	    final SimplePoint sp = new SimplePoint(s.getID(),
+						   s.getLat(),
+						   s.getLon());
 	    if (sp.getY() > dy1 && sp.getY() < dy2
 		    && sp.getX() > dx1 && sp.getX() < dx2) {
-		final int ix = (int) (irange * ((sp.getX() - dx1) / (dx2 - dx1)));
-		final int iy = (int) (irange * ((sp.getY() - dy1) / (dy2 - dy1)));
+		final int ix
+		    = (int) (irange * ((sp.getX() - dx1) / (dx2 - dx1)));
+		final int iy
+		    = (int) (irange * ((sp.getY() - dy1) / (dy2 - dy1)));
 		// System.out.println(iy + " - " + ix);
 		/*
 		 * We think of [latitude,longitude]

@@ -38,7 +38,8 @@ public final class ReadAgency {
      * This regex will handle a csv file with entries that have embedded
      * commas inside quotes.
      */
-    private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+    private static final Pattern PCSV
+	= Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsAgency> alist = new ArrayList<>();
     private Map<String, GtfsAgency> amap = new HashMap<>();
@@ -53,8 +54,9 @@ public final class ReadAgency {
 	    for (final String line : Files.readAllLines(f1.toPath())) {
 		final String[] pstr = PCSV.split(line, 7);
 		if (!"agency_id".equals(pstr[0])) {
-		    final GtfsAgency atemp = new GtfsAgency(pstr[0], pstr[1], pstr[2],
-					    pstr[3], pstr[4], pstr[5], pstr[6]);
+		    final GtfsAgency atemp
+			= new GtfsAgency(pstr[0], pstr[1], pstr[2],
+					 pstr[3], pstr[4], pstr[5], pstr[6]);
 		    alist.add(atemp);
 		    amap.put(pstr[0], atemp);
 		}
@@ -138,7 +140,7 @@ public final class ReadAgency {
     }
 
     private static void usage() {
-	System.err.println("Usage: ReadAgency [-n name|-o operator_id|-s] -d dir");
+	System.err.println("Usage: ReadAgency [-n name|-o op_id|-s] -d dir");
 	System.exit(2);
     }
 

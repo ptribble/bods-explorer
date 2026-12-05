@@ -38,7 +38,8 @@ public final class ReadStops {
      * This regex will handle a csv file with entries that have embedded
      * commas inside quotes.
      */
-    private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+    private static final Pattern PCSV
+	= Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsStop> slist = new ArrayList<>();
     private Map<String, GtfsStop> smap = new HashMap<>();
@@ -53,7 +54,10 @@ public final class ReadStops {
 	    for (final String line : Files.readAllLines(f1.toPath())) {
 		final String[] pstr = PCSV.split(line, 9);
 		if (!"stop_id".equals(pstr[0])) {
-		    final GtfsStop stemp = new GtfsStop(pstr[0], pstr[1], pstr[2], pstr[3], pstr[4], pstr[5], pstr[6], pstr[7], pstr[8]);
+		    final GtfsStop stemp
+			= new GtfsStop(pstr[0], pstr[1], pstr[2], pstr[3],
+				       pstr[4], pstr[5], pstr[6], pstr[7],
+				       pstr[8]);
 		    slist.add(stemp);
 		    smap.put(pstr[0], stemp);
 		}

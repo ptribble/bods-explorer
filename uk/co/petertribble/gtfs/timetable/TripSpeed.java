@@ -63,7 +63,8 @@ public final class TripSpeed {
 	// if this trip has no shape, ignore it
 	final GtfsShape shape = shapeReader.getShape(t.getShape());
 	if (shape != null) {
-	    final SortedMap<Integer, GtfsStopTime> stmap = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	    final SortedMap<Integer, GtfsStopTime> stmap
+		= stopTimeReader.getStopTimesForTrip(t.getTripID());
 	    // get start and stop times
 	    final GtfsStopTime st1 = stmap.get(stmap.firstKey());
 	    final GtfsStopTime st2 = stmap.get(stmap.lastKey());

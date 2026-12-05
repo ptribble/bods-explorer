@@ -144,7 +144,8 @@ public final class ReadAll {
 	for (final GtfsStopTime st : stlist) {
 	    // chain through to get the operator of this trip
 	    final GtfsTrip ntrip = tripReader.getTripById(st.getTripID());
-	    final GtfsRoute nroute = routeReader.getRouteById(ntrip.getRouteID());
+	    final GtfsRoute nroute
+		= routeReader.getRouteById(ntrip.getRouteID());
 	    final String ropid = nroute.getOPID();
 	    if (opid.equals(ropid)) {
 		final String s = st.getDeparture();
@@ -165,7 +166,7 @@ public final class ReadAll {
 	System.err.println("  -rt prints trip count per route");
 	System.err.println("  -v prints everything, verbosely");
 	System.err.println("  -h prints stop counts per hour");
-	System.err.println("  -ho prints stop counts per hour for the given operator");
+	System.err.println("  -ho prints stop counts per hour for an operator");
 	System.exit(2);
     }
 

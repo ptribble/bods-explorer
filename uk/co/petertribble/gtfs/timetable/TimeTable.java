@@ -58,13 +58,16 @@ public final class TimeTable {
 			   + " is operated by " + routeop.getNAME()
 			   + " with " + tlist.size() + " trips");
 	for (final GtfsTrip t : tlist) {
-	    final SortedMap<Integer, GtfsStopTime> stmap = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	    final SortedMap<Integer, GtfsStopTime> stmap
+		= stopTimeReader.getStopTimesForTrip(t.getTripID());
 	    // work out start time
 	    final GtfsStopTime st1 = stmap.get(stmap.firstKey());
 	    final String tstart = st1.getDeparture();
 
-	    final GtfsCalendar calid = calendarReader.getCalendar(t.getServiceID());
-	    final String sdays = calid == null ? "" : " on " + calid.daysRunning();
+	    final GtfsCalendar calid
+		= calendarReader.getCalendar(t.getServiceID());
+	    final String sdays
+		= calid == null ? "" : " on " + calid.daysRunning();
 	    System.out.println("  Service " + r.getShortName()
 			       + " dir " + t.getDirection()
 			       + " to " + t.getHeadsign()
@@ -88,7 +91,8 @@ public final class TimeTable {
 			   + routeop.getNAME());
 	System.out.println(" has " + tlist.size() + " trips");
 	for (final GtfsTrip t : tlist) {
-	    final SortedMap<Integer, GtfsStopTime> stmap = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	    final SortedMap<Integer, GtfsStopTime> stmap
+		= stopTimeReader.getStopTimesForTrip(t.getTripID());
 	    for (final GtfsStopTime st : stmap.values()) {
 		System.out.println(st.getStopSeq() + " "
 				   + st.getStopID() + " ("

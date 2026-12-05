@@ -28,6 +28,7 @@ import java.util.zip.ZipFile;
 import com.google.transit.realtime.GtfsRealtime.FeedEntity;
 import com.google.transit.realtime.GtfsRealtime.FeedMessage;
 import com.google.transit.realtime.GtfsRealtime.Position;
+import com.google.transit.realtime.GtfsRealtime.VehiclePosition;
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
 /**
@@ -40,6 +41,9 @@ public final class ReadRealTime {
      */
     private static final String RT_FILE = "gtfsrt.bin";
 
+    /**
+     * The feed file we'll get the data from.
+     */
     private FeedMessage feed;
 
     /**
@@ -193,9 +197,12 @@ public final class ReadRealTime {
 
     private void printVehiclePositions() {
 	for (final FeedEntity entity : allVehicles()) {
-	    if (entity.getVehicle().hasPosition()) {
-		final Position p = entity.getVehicle().getPosition();
-		final SimplePoint sp = new SimplePoint("a", (double) p.getLatitude(), (double) p.getLongitude());
+	    final VehiclePosition vp = entity.getVehicle();
+	    if (vp.hasPosition()) {
+		final Position p = vp.getPosition();
+		final SimplePoint sp = new SimplePoint("a",
+						   (double) p.getLatitude(),
+						   (double) p.getLongitude());
 		System.out.println(sp);
 	    }
 	}
@@ -203,10 +210,11 @@ public final class ReadRealTime {
 
     private void printVehicles(final String route) {
 	for (final FeedEntity entity : allVehicles()) {
-	    if (entity.getVehicle().hasTrip()) {
-		if (entity.getVehicle().getTrip().hasRouteId()) {
-		    if (entity.getVehicle().getTrip().getRouteId().equals(route)) {
-			System.out.println(entity.getVehicle());
+	    final VehiclePosition vp = entity.getVehicle();
+	    if (vp.hasTrip()) {
+		if (vp.getTrip().hasRouteId()) {
+		    if (vp.getTrip().getRouteId().equals(route)) {
+			System.out.println(vp);
 		    }
 		}
 	    }
@@ -215,10 +223,11 @@ public final class ReadRealTime {
 
     private void printOneVehicle(final String id) {
 	for (final FeedEntity entity : allVehicles()) {
-	    if (entity.getVehicle().hasVehicle()) {
-		if (entity.getVehicle().getVehicle().hasId()) {
-		    if (entity.getVehicle().getVehicle().getId().equals(id)) {
-			System.out.println(entity.getVehicle());
+	    final VehiclePosition vp = entity.getVehicle();
+	    if (vp.hasVehicle()) {
+		if (vp.getVehicle().hasId()) {
+		    if (vp.getVehicle().getId().equals(id)) {
+			System.out.println(vp);
 		    }
 		}
 	    }

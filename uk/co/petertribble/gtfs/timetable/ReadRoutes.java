@@ -38,7 +38,8 @@ public final class ReadRoutes {
      * This regex will handle a csv file with entries that have embedded
      * commas inside quotes.
      */
-    private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+    private static final Pattern PCSV
+	= Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsRoute> rlist = new ArrayList<>();
     private Map<String, GtfsRoute> rmap = new HashMap<>();
@@ -53,7 +54,9 @@ public final class ReadRoutes {
 	    for (final String line : Files.readAllLines(f1.toPath())) {
 		final String[] pstr = PCSV.split(line, 5);
 		if (!"route_id".equals(pstr[0])) {
-		    final GtfsRoute rtemp = new GtfsRoute(pstr[0], pstr[1], pstr[2], pstr[3], pstr[4]);
+		    final GtfsRoute rtemp
+			= new GtfsRoute(pstr[0], pstr[1], pstr[2], pstr[3],
+					pstr[4]);
 		    rlist.add(rtemp);
 		    rmap.put(pstr[0], rtemp);
 		}

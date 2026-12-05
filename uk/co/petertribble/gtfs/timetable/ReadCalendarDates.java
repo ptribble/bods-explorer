@@ -38,7 +38,8 @@ public final class ReadCalendarDates {
      * This regex will handle a csv file with entries that have embedded
      * commas inside quotes.
      */
-    private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+    private static final Pattern PCSV
+	= Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsCalendarDate> rlist = new ArrayList<>();
     /*
@@ -57,10 +58,12 @@ public final class ReadCalendarDates {
 	    for (final String line : Files.readAllLines(f1.toPath())) {
 		final String[] pstr = PCSV.split(line, 3);
 		if (!"service_id".equals(pstr[0])) {
-		    final GtfsCalendarDate rtemp = new GtfsCalendarDate(pstr[0], pstr[1], pstr[2]);
+		    final GtfsCalendarDate rtemp
+			= new GtfsCalendarDate(pstr[0], pstr[1], pstr[2]);
 		    rlist.add(rtemp);
 		    // now accumulate all the entries for a given id
-		    final List<GtfsCalendarDate> ilist = rmap.containsKey(pstr[0])
+		    final List<GtfsCalendarDate> ilist
+			= rmap.containsKey(pstr[0])
 			? rmap.get(pstr[0])
 			: new ArrayList<>();
 		    ilist.add(rtemp);

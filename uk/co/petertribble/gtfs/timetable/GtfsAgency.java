@@ -28,7 +28,9 @@ public final class GtfsAgency {
     private final String agency_phone;
     private final String agency_noc;
 
-    public GtfsAgency(final String id, final String name, final String url, final String tz, final String lang, final String phone, final String noc) {
+    public GtfsAgency(final String id, final String name, final String url,
+		      final String tz, final String lang, final String phone,
+		      final String noc) {
 	agency_id = stripquotes(id);
 	agency_name = stripquotes(name);
 	agency_url = stripquotes(url);

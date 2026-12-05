@@ -40,7 +40,8 @@ public final class ReadStopTimes {
      * This regex will handle a csv file with entries that have embedded
      * commas inside quotes.
      */
-    private static final Pattern PCSV = Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+    private static final Pattern PCSV
+	= Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsStopTime> slist = new ArrayList<>();
     /**
@@ -58,7 +59,10 @@ public final class ReadStopTimes {
 	    for (final String line : Files.readAllLines(f1.toPath())) {
 		final String[] pstr = PCSV.split(line, 10);
 		if (!"trip_id".equals(pstr[0])) {
-		    final GtfsStopTime stemp = new GtfsStopTime(pstr[0], pstr[1], pstr[2], pstr[3], pstr[4], pstr[5], pstr[6], pstr[7], pstr[8], pstr[9]);
+		    final GtfsStopTime stemp
+			= new GtfsStopTime(pstr[0], pstr[1], pstr[2], pstr[3],
+					   pstr[4], pstr[5], pstr[6], pstr[7],
+					   pstr[8], pstr[9]);
 		    slist.add(stemp);
 		    // now accumulate all the stops for a given trip
 		    final List<GtfsStopTime> ilist = smap.containsKey(pstr[0])
