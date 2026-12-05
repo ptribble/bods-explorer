@@ -34,6 +34,10 @@ public final class GtfsShape {
 
     private List<SimplePoint> points = new ArrayList<>();
 
+    private SimplePoint spoint;
+    private SimplePoint epoint;
+    private double slength;
+
     /**
      * Create a new GtfsShape.
      *
@@ -84,8 +88,40 @@ public final class GtfsShape {
      * @return the length of this shape in metres
      */
     public double getLength() {
-	// the start point
-	SimplePoint spoint = null;
+	if (spoint == null) {
+	    doCalc();
+	}
+	return slength;
+    }
+
+    /**
+     * Calculate the separation of this shape, simply the straight line
+     * distance between its two ends.
+     *
+     * @return the distance between this shape's endpoints in metres
+     */
+    public double getSeparation() {
+	if (spoint == null) {
+	    doCalc();
+	}
+	return epoint.distanceFrom(spoint);
+    }
+
+    /**
+     * Calculate the directness of this shape, defined as the ratio of the
+     * straight line separation of its two ends to the total length.
+     *
+     * @return the distance between this shape's endpoints in metres
+     */
+    public double getDirectness() {
+	return getSeparation() / getLength();
+    }
+
+    /*
+     * calculate the length and separation, save the calculation
+     * so we only have to do it once.
+     */
+    private void doCalc() {
 	// the current point
 	SimplePoint ppoint = null;
 	double d = 0.0;
@@ -98,7 +134,9 @@ public final class GtfsShape {
 	    }
 	    ppoint = point;
 	}
-	return d;
+	// save the end point
+	epoint = ppoint;
+	slength = d;
     }
 
     @Override

@@ -109,61 +109,17 @@ public final class ReadShapes {
 	System.out.print(r);
     }
 
-    private void printFullShape(final String name) {
-	final GtfsShape shape = rmap.get(name);
-	if (shape == null) {
-	    usage("invalid shape");
-	}
-	System.out.print(shape);
-	// the start point
-	SimplePoint spoint = null;
-	// the current point
-	SimplePoint ppoint = null;
-	double d = 0.0;
-	for (final SimplePoint point : shape.getPoints().values()) {
-	    System.out.println(point);
-	    if (ppoint == null) {
-		// first time through, save the start point
-		spoint = point;
-	    } else {
-		final double nd = point.distanceFrom(ppoint);
-		d += nd;
-		System.out.println("  distance " + nd + "/" + d);
-	    }
-	    ppoint = point;
-	}
-	final double sd = ppoint.distanceFrom(spoint);
-	System.out.println("    separation " + sd);
-	/*
-	 * the directness measure is the ratio of the direct distance
-	 * between the end points and the distance travelled, should be
-	 * between 0 and 1, with higher values being more direct routes
-	 */
-	System.out.println("    directness " + sd / d);
-    }
-
     private void printDirectness() {
 	for (final GtfsShape r : rmap.values()) {
 	    printDirectness(r);
 	}
     }
 
+    private void printDirectness(final String name) {
+	printDirectness(rmap.get(name));
+    }
+
     private void printDirectness(final GtfsShape shape) {
-	// the start point
-	SimplePoint spoint = null;
-	// the current point
-	SimplePoint ppoint = null;
-	double d = 0.0;
-	for (final SimplePoint point : shape.getPoints().values()) {
-	    if (ppoint == null) {
-		// first time through, save the start point
-		spoint = point;
-	    } else {
-		d += point.distanceFrom(ppoint);
-	    }
-	    ppoint = point;
-	}
-	final double sd = ppoint.distanceFrom(spoint);
 	/*
 	 * the directness measure is the ratio of the direct distance
 	 * between the end points and the distance travelled, should be
@@ -172,11 +128,13 @@ public final class ReadShapes {
 	 * Produce a list that can be processed and graphed.
 	 * id, length, directness
 	 */
-	System.out.println(shape.getShapeID() + " " + d + " " + sd / d);
+	System.out.println(shape.getShapeID()
+			   + " " + shape.getLength()
+			   + " " + shape.getDirectness());
     }
 
     private static void usage() {
-	System.err.println("Usage: ReadShapes [-i|-v id|-V] -d dir");
+	System.err.println("Usage: ReadShapes [-i id|-v id|-V] -d dir");
 	System.exit(2);
     }
 
@@ -242,7 +200,7 @@ public final class ReadShapes {
 		    if (args[i + 1].startsWith("-")) {
 			usage("missing id");
 		    }
-		    reader.printFullShape(args[i + 1]);
+		    reader.printDirectness(args[i + 1]);
 		    i++;
 		    havewhat = true;
 		} else {
