@@ -158,6 +158,9 @@ case $1 in
     timetable*)
 	MYCLASS="TimeTable"
 	;;
+    separation*)
+	MYCLASS="StopSeparation"
+	;;
     speed*)
 	MYCLASS="TripSpeed"
 	;;

@@ -1,0 +1,202 @@
+/*
+ * SPDX-License-Identifier: CDDL-1.0
+ *
+ * This file and its contents are supplied under the terms of the
+ * Common Development and Distribution License ("CDDL"), version 1.0.
+ * You may only use this file in accordance with the terms of version
+ * 1.0 of the CDDL.
+ *
+ * A full copy of the text of the CDDL should have accompanied this
+ * source. A copy of the CDDL is also available via the Internet at
+ * http://www.illumos.org/license/CDDL.
+ *
+ * Copyright 2026 Peter C. Tribble
+ */
+
+package uk.co.petertribble.gtfs.timetable;
+
+import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.SortedMap;
+
+import uk.co.petertribble.gtfs.util.SimplePoint;
+
+/**
+ * Analyse stop separation of trips.
+ */
+public final class StopSeparation {
+
+    private ReadStops stopReader;
+    private ReadStopTimes stopTimeReader;
+    private ReadTrips tripReader;
+
+    /*
+     * The bin size in metres.
+     */
+    private static final double BINSIZE = 20.0;
+
+    /*
+     * The number of bins used when collecting the data.
+     */
+    private static final int NBINS = 100;
+
+    /*
+     * An array to accululate counts.
+     */
+    private int[] counter = new int[NBINS];
+
+    private Map<String, SimplePoint> stopMap = new HashMap<>();
+
+    public StopSeparation(final String fname) {
+	this(new File(fname));
+    }
+
+    public StopSeparation(final File f) {
+	stopReader = new ReadStops(f);
+	stopTimeReader = new ReadStopTimes(f);
+	tripReader = new ReadTrips(f);
+
+	initStops();
+    }
+
+    /*
+     * Go through the stops, saving the location of each.
+     */
+    private void initStops() {
+	for (final GtfsStop s : stopReader.allStops()) {
+	    final String sname = s.getID();
+	    final SimplePoint sp = new SimplePoint(sname,
+						   s.getLat(),
+						   s.getLon());
+	    stopMap.put(sname, sp);
+	}
+    }
+
+    /*
+     * Get the separation of two stops.
+     */
+    private double stopDist(final String stop1, final String stop2) {
+	return stopMap.get(stop1).distanceFrom(stopMap.get(stop2));
+    }
+
+    /*
+     * Prints out the inter-stop separation of all trips.
+     *
+     * Output is distance in column 1, frequency in column 2.
+     */
+    private void printSeparation() {
+	for (final GtfsTrip t : tripReader.allTrips()) {
+	    countSeparations(t);
+	}
+	for (int i = 0; i < NBINS; i++) {
+	    System.out.println((int) (i * BINSIZE) + " " + counter[i]);
+	}
+    }
+
+    /*
+     * Prints out the inter-stop separation of trips along the given route.
+     *
+     * Output is distance in column 1, frequency in column 2.
+     */
+    private void printSeparation(final String route) {
+	for (final GtfsTrip t : tripReader.getTripsForRoute(route)) {
+	    countSeparations(t);
+	}
+	for (int i = 0; i < NBINS; i++) {
+	    System.out.println((int) (i * BINSIZE) + " " + counter[i]);
+	}
+    }
+
+    /*
+     * Accumulates the inter-stop separations of a given trip.
+     */
+    private void countSeparations(final GtfsTrip t) {
+	final SortedMap<Integer, GtfsStopTime> stmap
+	    = stopTimeReader.getStopTimesForTrip(t.getTripID());
+	String oldstop = null;
+	for (final GtfsStopTime gst : stmap.values()) {
+	    final String stop = gst.getStopID();
+	    if (oldstop != null) {
+		final double dist = stopDist(stop, oldstop);
+		final int i = Double.valueOf(dist / BINSIZE).intValue();
+		// ignore stops too far apart
+		if (i < NBINS) {
+		    counter[i]++;
+		}
+	    }
+	    oldstop = stop;
+	}
+    }
+
+    private static void usage() {
+	System.err.println("Usage: StopSeparation args [-r route] -d dir");
+	System.exit(2);
+    }
+
+    private static void usage(final String err) {
+	System.err.println("ERROR: " + err);
+	usage();
+    }
+
+    public static void main(final String[] args) throws Exception {
+	String fname = null;
+	String route = null;
+	/*
+	 * Two passes over the arguments. In the first pass we just look
+	 * for the mandatory directory name.
+	 */
+	int i = 0;
+	while (i < args.length) {
+	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
+		usage();
+	    }
+	    if ("-d".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    final File ftest = new File(args[i + 1]);
+		    if (!ftest.exists()) {
+			usage("directory doesn't exist");
+		    }
+		    fname = ftest.getPath();
+		} else {
+		    usage();
+		}
+	    }
+	    i++;
+	}
+	if (fname == null) {
+	    usage("missing filename");
+	}
+	final StopSeparation reader = new StopSeparation(fname);
+
+	/*
+	 * In the second pass we look for what to print. Skip the -d
+	 * we handled earlier.
+	 *
+	 * Lowercase arg selects specific instances.
+	 * -r the route to show
+	 */
+	i = 0;
+	while (i < args.length) {
+	    if ("-r".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing route");
+		    }
+		    route = args[i + 1];
+		    i++;
+		} else {
+		    usage("missing route");
+		}
+	    } else if ("-d".equals(args[i])) {
+		i++;
+	    }
+	    i++;
+	}
+	if (route == null) {
+	    reader.printSeparation();
+	} else {
+	    reader.printSeparation(route);
+	}
+    }
+}
