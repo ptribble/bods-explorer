@@ -23,6 +23,7 @@ import java.util.SortedMap;
  */
 public final class TripSpeed {
 
+    private ReadRoutes routeReader;
     private ReadShapes shapeReader;
     private ReadStopTimes stopTimeReader;
     private ReadTrips tripReader;
@@ -32,6 +33,7 @@ public final class TripSpeed {
     }
 
     public TripSpeed(final File f) {
+	routeReader = new ReadRoutes(f);
 	shapeReader = new ReadShapes(f);
 	stopTimeReader = new ReadStopTimes(f);
 	tripReader = new ReadTrips(f);
@@ -47,9 +49,18 @@ public final class TripSpeed {
     }
 
     /*
+     * Prints out the speeds of the trips run by the given operator.
+     */
+    private void printOperSpeeds(final String opname) {
+	for (final GtfsRoute r : routeReader.getOperatorRoutes(opname)) {
+	    printRouteSpeeds(r.getID());
+	}
+    }
+
+    /*
      * Prints out the speeds of the trips along the given route.
      */
-    private void printSpeeds(final String route) {
+    private void printRouteSpeeds(final String route) {
 	for (final GtfsTrip t : tripReader.getTripsForRoute(route)) {
 	    printSpeed(t);
 	}
@@ -86,7 +97,7 @@ public final class TripSpeed {
     }
 
     private static void usage() {
-	System.err.println("Usage: TripSpeed [-r route] -d dir");
+	System.err.println("Usage: TripSpeed [-o opname | -r route] -d dir");
 	System.exit(2);
     }
 
@@ -98,6 +109,7 @@ public final class TripSpeed {
     public static void main(final String[] args) throws Exception {
 	String fname = null;
 	String route = null;
+	String opname = null;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory directory name.
@@ -134,7 +146,17 @@ public final class TripSpeed {
 	 */
 	i = 0;
 	while (i < args.length) {
-	    if ("-r".equals(args[i])) {
+	    if ("-o".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing operator");
+		    }
+		    opname = args[i + 1];
+		    i++;
+		} else {
+		    usage("missing operator");
+		}
+	    } else if ("-r".equals(args[i])) {
 		if (i + 1 < args.length) {
 		    if (args[i + 1].startsWith("-")) {
 			usage("missing route");
@@ -149,10 +171,12 @@ public final class TripSpeed {
 	    }
 	    i++;
 	}
-	if (route == null) {
-	    reader.printSpeeds();
+	if (route != null) {
+	    reader.printRouteSpeeds(route);
+	} else if (opname != null) {
+	    reader.printOperSpeeds(opname);
 	} else {
-	    reader.printSpeeds(route);
+	    reader.printSpeeds();
 	}
     }
 }

@@ -95,6 +95,17 @@ public final class ReadRoutes {
     }
 
     /**
+     * This gives the routes for the given operator.
+     *
+     * @param opname the name of the desired operator
+     *
+     * @return the list of routes for the given operator
+     */
+    public List<GtfsRoute> getOperatorRoutes(final String opname) {
+	return getOperatorMap().get(opname);
+    }
+
+    /**
      * Get a given route.
      *
      * @param id the String id of the desired route

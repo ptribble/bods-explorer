@@ -27,6 +27,7 @@ import uk.co.petertribble.gtfs.util.SimplePoint;
  */
 public final class StopSeparation {
 
+    private ReadRoutes routeReader;
     private ReadStops stopReader;
     private ReadStopTimes stopTimeReader;
     private ReadTrips tripReader;
@@ -53,6 +54,7 @@ public final class StopSeparation {
     }
 
     public StopSeparation(final File f) {
+	routeReader = new ReadRoutes(f);
 	stopReader = new ReadStops(f);
 	stopTimeReader = new ReadStopTimes(f);
 	tripReader = new ReadTrips(f);
@@ -99,9 +101,26 @@ public final class StopSeparation {
      *
      * Output is distance in column 1, frequency in column 2.
      */
-    private void printSeparation(final String route) {
+    private void printRouteSeparation(final String route) {
 	for (final GtfsTrip t : tripReader.getTripsForRoute(route)) {
 	    countSeparations(t);
+	}
+	for (int i = 0; i < NBINS; i++) {
+	    System.out.println((int) (i * BINSIZE) + " " + counter[i]);
+	}
+    }
+
+    /*
+     * Prints out the inter-stop separation of trips along the routes
+     * run by a given operator.
+     *
+     * Output is distance in column 1, frequency in column 2.
+     */
+    private void printOperSeparation(final String opname) {
+	for (final GtfsRoute r : routeReader.getOperatorRoutes(opname)) {
+	    for (final GtfsTrip t : tripReader.getTripsForRoute(r.getID())) {
+		countSeparations(t);
+	    }
 	}
 	for (int i = 0; i < NBINS; i++) {
 	    System.out.println((int) (i * BINSIZE) + " " + counter[i]);
@@ -130,7 +149,7 @@ public final class StopSeparation {
     }
 
     private static void usage() {
-	System.err.println("Usage: StopSeparation [-r route] -d dir");
+	System.err.println("Usage: StopSeparation [-o opname | -r route] -d dir");
 	System.exit(2);
     }
 
@@ -142,6 +161,7 @@ public final class StopSeparation {
     public static void main(final String[] args) throws Exception {
 	String fname = null;
 	String route = null;
+	String opname = null;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory directory name.
@@ -178,7 +198,17 @@ public final class StopSeparation {
 	 */
 	i = 0;
 	while (i < args.length) {
-	    if ("-r".equals(args[i])) {
+	    if ("-o".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing operator");
+		    }
+		    opname = args[i + 1];
+		    i++;
+		} else {
+		    usage("missing operator");
+		}
+	    } else if ("-r".equals(args[i])) {
 		if (i + 1 < args.length) {
 		    if (args[i + 1].startsWith("-")) {
 			usage("missing route");
@@ -193,10 +223,12 @@ public final class StopSeparation {
 	    }
 	    i++;
 	}
-	if (route == null) {
-	    reader.printSeparation();
+	if (route != null) {
+	    reader.printRouteSeparation(route);
+	} else if (opname != null) {
+	    reader.printOperSeparation(opname);
 	} else {
-	    reader.printSeparation(route);
+	    reader.printSeparation();
 	}
     }
 }
