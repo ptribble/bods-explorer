@@ -104,7 +104,7 @@ public final class TimeTable {
     }
 
     private static void usage() {
-	System.err.println("Usage: TimeTable args [-s] -r route -d dir");
+	System.err.println("Usage: TimeTable [-s] -r route -d dir");
 	System.exit(2);
     }
 

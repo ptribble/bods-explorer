@@ -86,7 +86,7 @@ public final class TripSpeed {
     }
 
     private static void usage() {
-	System.err.println("Usage: TripSpeed args [-r route] -d dir");
+	System.err.println("Usage: TripSpeed [-r route] -d dir");
 	System.exit(2);
     }
 

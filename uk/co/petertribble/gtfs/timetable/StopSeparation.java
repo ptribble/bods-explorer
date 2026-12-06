@@ -130,7 +130,7 @@ public final class StopSeparation {
     }
 
     private static void usage() {
-	System.err.println("Usage: StopSeparation args [-r route] -d dir");
+	System.err.println("Usage: StopSeparation [-r route] -d dir");
 	System.exit(2);
     }
 

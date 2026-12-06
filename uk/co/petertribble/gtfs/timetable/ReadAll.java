@@ -160,7 +160,7 @@ public final class ReadAll {
     }
 
     private static void usage() {
-	System.err.println("Usage: ReadAll args -d dir");
+	System.err.println("Usage: ReadAll [args] -d dir");
 	System.err.println("  -r shows route count per operator");
 	System.err.println("  -t shows trip count per operator");
 	System.err.println("  -rt prints trip count per route");
