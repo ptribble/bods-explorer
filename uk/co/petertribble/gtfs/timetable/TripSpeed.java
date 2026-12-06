@@ -97,7 +97,7 @@ public final class TripSpeed {
     }
 
     private static void usage() {
-	System.err.println("Usage: TripSpeed [-o opname | -r route] -d dir");
+	System.err.println("Usage: TripSpeed [-o opname|-r route] -d dir");
 	System.exit(2);
     }
 
@@ -107,13 +107,11 @@ public final class TripSpeed {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	String route = null;
-	String opname = null;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory directory name.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -142,8 +140,11 @@ public final class TripSpeed {
 	 * we handled earlier.
 	 *
 	 * Lowercase arg selects specific instances.
+	 * -o the operator to show
 	 * -r the route to show
 	 */
+	String route = null;
+	String opname = null;
 	i = 0;
 	while (i < args.length) {
 	    if ("-o".equals(args[i])) {

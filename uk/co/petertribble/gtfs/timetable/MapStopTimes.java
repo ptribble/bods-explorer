@@ -87,9 +87,12 @@ public final class MapStopTimes {
      * Print out all the bus stops inside the given box.
      * Includes the number of times it's stopped at.
      */
-    private void printBox(final String sy1, final String sy2,
-			  final String sx1, final String sx2,
-			  final String stime, final String etime) {
+    private void printBox(final String sy1,
+			  final String sy2,
+			  final String sx1,
+			  final String sx2,
+			  final String stime,
+			  final String etime) {
 	/*
 	 * We need the actual positions of the 4 edges, we can get this
 	 * by looking at two opposite corners.
@@ -119,9 +122,12 @@ public final class MapStopTimes {
     /*
      * Plot the density of bus stops inside the given box as a heat map.
      */
-    private void plotBox(final String sy1, final String sy2,
-			 final String sx1, final String sx2,
-			 final String stime, final String etime) {
+    private void plotBox(final String sy1,
+			 final String sy2,
+			 final String sx1,
+			 final String sx2,
+			 final String stime,
+			 final String etime) {
 	/*
 	 * We need the actual positions of the 4 edges, we can get this
 	 * by looking at two opposite corners.
@@ -180,27 +186,11 @@ public final class MapStopTimes {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	boolean havewhat = false;
-	boolean dograph = false;
-
-	/*
-	 * The possible range of latitude(y) and longitude(x)
-	 */
-	String sy1 = null;
-	String sy2 = null;
-	String sx1 = null;
-	String sx2 = null;
-	/*
-	 * The possible range of start and end time
-	 */
-	String stime = null;
-	String etime = null;
-
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory file location.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -238,7 +228,20 @@ public final class MapStopTimes {
 	 *
 	 * -G - plot graph
 	 */
-
+	boolean havewhat = false;
+	boolean dograph = false;
+	/*
+	 * The possible range of latitude(y) and longitude(x)
+	 */
+	String sy1 = null;
+	String sy2 = null;
+	String sx1 = null;
+	String sx2 = null;
+	/*
+	 * The possible range of start and end time
+	 */
+	String stime = null;
+	String etime = null;
 	i = 0;
 	while (i < args.length) {
 	    if ("-y".equals(args[i])) {

@@ -27,11 +27,6 @@ import uk.co.petertribble.gtfs.util.SimplePoint;
  */
 public final class StopSeparation {
 
-    private ReadRoutes routeReader;
-    private ReadStops stopReader;
-    private ReadStopTimes stopTimeReader;
-    private ReadTrips tripReader;
-
     /*
      * The bin size in metres.
      */
@@ -41,6 +36,11 @@ public final class StopSeparation {
      * The number of bins used when collecting the data.
      */
     private static final int NBINS = 100;
+
+    private ReadRoutes routeReader;
+    private ReadStops stopReader;
+    private ReadStopTimes stopTimeReader;
+    private ReadTrips tripReader;
 
     /*
      * An array to accululate counts.
@@ -149,7 +149,7 @@ public final class StopSeparation {
     }
 
     private static void usage() {
-	System.err.println("Usage: StopSeparation [-o opname | -r route] -d dir");
+	System.err.println("Usage: StopSeparation [-o opname|-r route] -d dir");
 	System.exit(2);
     }
 
@@ -159,13 +159,11 @@ public final class StopSeparation {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	String route = null;
-	String opname = null;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory directory name.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -194,8 +192,11 @@ public final class StopSeparation {
 	 * we handled earlier.
 	 *
 	 * Lowercase arg selects specific instances.
+	 * -o the operator to show
 	 * -r the route to show
 	 */
+	String route = null;
+	String opname = null;
 	i = 0;
 	while (i < args.length) {
 	    if ("-o".equals(args[i])) {

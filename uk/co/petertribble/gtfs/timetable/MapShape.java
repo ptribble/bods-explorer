@@ -65,13 +65,11 @@ public final class MapShape {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	boolean havewhat = false;
-
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory file location.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -101,7 +99,7 @@ public final class MapShape {
 	 * -i id of the shape to map
 	 * -t id of a trip to map
 	 */
-
+	boolean havewhat = false;
 	i = 0;
 	while (i < args.length) {
 	    if ("-i".equals(args[i])) {

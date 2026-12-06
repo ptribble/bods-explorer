@@ -52,8 +52,10 @@ public final class HeatFrame extends JFrame implements ActionListener {
      * @param cellGap the gap left between cells
      * @param nvalues the data to display
      */
-    public HeatFrame(final int nboardSize, final int ncellSize,
-		    final int cellGap, final int[][] nvalues) {
+    public HeatFrame(final int nboardSize,
+		     final int ncellSize,
+		     final int cellGap,
+		     final int[][] nvalues) {
 	super("HeatFrame");
 
 	addWindowListener(new WindowExit());

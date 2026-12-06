@@ -25,7 +25,8 @@ public final class GtfsCalendarDate {
     private final String type;
 
     public GtfsCalendarDate(final String id,
-			     final String cdate, final String ctype) {
+			    final String cdate,
+			    final String ctype) {
 	service_id = stripquotes(id);
 	date = stripquotes(cdate);
 	type = stripquotes(ctype);

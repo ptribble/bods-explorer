@@ -31,10 +31,16 @@ public final class GtfsCalendar {
     private final String start_date;
     private final String end_date;
 
-    public GtfsCalendar(final String id, final String mo,
-			final String tu, final String wed, final String th,
-			final String fri, final String sat, final String sun,
-			final String sdate, final String edate) {
+    public GtfsCalendar(final String id,
+			final String mo,
+			final String tu,
+			final String wed,
+			final String th,
+			final String fri,
+			final String sat,
+			final String sun,
+			final String sdate,
+			final String edate) {
 	service_id = stripquotes(id);
 	monday = dayruns(mo);
 	tuesday = dayruns(tu);

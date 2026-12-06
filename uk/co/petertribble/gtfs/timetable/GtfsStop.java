@@ -30,10 +30,15 @@ public final class GtfsStop {
     private final String parent_station;
     private final String platform_code;
 
-    public GtfsStop(final String id, final String code, final String name,
-		   final String lat, final String lon,
-		   final String wheelchair, final String loctype,
-		   final String parent, final String platform) {
+    public GtfsStop(final String id,
+		    final String code,
+		    final String name,
+		    final String lat,
+		    final String lon,
+		    final String wheelchair,
+		    final String loctype,
+		    final String parent,
+		    final String platform) {
 	stop_id = stripquotes(id);
 	stop_code = stripquotes(code);
 	stop_name = stripquotes(name);

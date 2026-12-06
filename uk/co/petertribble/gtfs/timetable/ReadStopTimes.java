@@ -144,12 +144,11 @@ public final class ReadStopTimes {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	boolean havewhat = false;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory file location.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -180,6 +179,7 @@ public final class ReadStopTimes {
 	 * Lowercase arg selects specific instances.
 	 * -t stops for the given trip
 	 */
+	boolean havewhat = false;
 	i = 0;
 	while (i < args.length) {
 	    if ("-t".equals(args[i])) {

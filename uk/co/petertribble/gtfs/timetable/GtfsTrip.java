@@ -30,10 +30,15 @@ public final class GtfsTrip {
     private final String wheelchair_accessible;
     private final String vehicle_journey_code;
 
-    public GtfsTrip(final String rid, final String sid, final String tid,
-		final String headsign, final String direction,
-		final String block, final String shape,
-		final String accessible, final String vjcode) {
+    public GtfsTrip(final String rid,
+		    final String sid,
+		    final String tid,
+		    final String headsign,
+		    final String direction,
+		    final String block,
+		    final String shape,
+		    final String accessible,
+		    final String vjcode) {
 	route_id = stripquotes(rid);
 	service_id = stripquotes(sid);
 	trip_id = stripquotes(tid);

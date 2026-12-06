@@ -22,6 +22,7 @@ SPDX-License-Identifier: CDDL-1.0
       <exclude name="ShortClassName"/>
       <exclude name="LongVariable"/>
       <exclude name="FieldNamingConventions"/>
+      <exclude name="CommentDefaultAccessModifier"/>
       <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
     </rule>
     <rule ref="rulesets/java/quickstart.xml">

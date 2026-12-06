@@ -83,8 +83,10 @@ public final class HeatMap extends JPanel {
      * @param cellGap the gap left between cells
      * @param nvalues the data to display
      */
-    public HeatMap(final int nboardSize, final int ncellSize,
-		    final int cellGap, final int[][] nvalues) {
+    public HeatMap(final int nboardSize,
+		   final int ncellSize,
+		   final int cellGap,
+		   final int[][] nvalues) {
 	super();
 	boardSize = nboardSize;
 	cellSize = ncellSize;

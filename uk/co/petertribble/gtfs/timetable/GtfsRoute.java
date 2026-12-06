@@ -26,8 +26,11 @@ public final class GtfsRoute {
     private final String route_long_name;
     private final String route_type;
 
-    public GtfsRoute(final String id, final String opid,
-		 final String sname, final String lname, final String type) {
+    public GtfsRoute(final String id,
+		     final String opid,
+		     final String sname,
+		     final String lname,
+		     final String type) {
 	route_id = stripquotes(id);
 	agency_id = stripquotes(opid);
 	route_short_name = stripquotes(sname);

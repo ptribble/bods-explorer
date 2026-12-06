@@ -15,9 +15,9 @@
 
 package uk.co.petertribble.gtfs.realtime;
 
-import java.io.InputStream;
-import java.io.IOException;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -195,19 +195,6 @@ public final class ReadRealTime {
 	}
     }
 
-    private void printVehiclePositions() {
-	for (final FeedEntity entity : allVehicles()) {
-	    final VehiclePosition vp = entity.getVehicle();
-	    if (vp.hasPosition()) {
-		final Position p = vp.getPosition();
-		final SimplePoint sp = new SimplePoint("a",
-						   (double) p.getLatitude(),
-						   (double) p.getLongitude());
-		System.out.println(sp);
-	    }
-	}
-    }
-
     private void printVehicles(final String route) {
 	for (final FeedEntity entity : allVehicles()) {
 	    final VehiclePosition vp = entity.getVehicle();
@@ -217,6 +204,19 @@ public final class ReadRealTime {
 			System.out.println(vp);
 		    }
 		}
+	    }
+	}
+    }
+
+    private void printVehiclePositions() {
+	for (final FeedEntity entity : allVehicles()) {
+	    final VehiclePosition vp = entity.getVehicle();
+	    if (vp.hasPosition()) {
+		final Position p = vp.getPosition();
+		final SimplePoint sp = new SimplePoint("a",
+						   (double) p.getLatitude(),
+						   (double) p.getLongitude());
+		System.out.println(sp);
 	    }
 	}
     }
@@ -278,14 +278,13 @@ public final class ReadRealTime {
      * @throws Exception if reading the feed fails
      */
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	boolean havewhat = false;
-	ZipEntry zentry = null;
-	ZipFile zfile = null;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory filename.
 	 */
+	String fname = null;
+	ZipEntry zentry = null;
+	ZipFile zfile = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -341,10 +340,12 @@ public final class ReadRealTime {
 	final ReadRealTime reader = zentry == null
 	    ? new ReadRealTime(new URL("file:///" + fname))
 	    : new ReadRealTime(zfile);
+
 	/*
 	 * In the second pass we look for what to print. Skip the -f/-d/-z
 	 * we handled earlier.
 	 */
+	boolean havewhat = false;
 	i = 0;
 	while (i < args.length) {
 	    if ("-A".equals(args[i])) {

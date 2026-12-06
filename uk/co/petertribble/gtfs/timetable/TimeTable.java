@@ -114,13 +114,11 @@ public final class TimeTable {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	String route = null;
-	boolean summary = false;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory directory name.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -153,6 +151,8 @@ public final class TimeTable {
 	 * -s just a summary (or debug output)
 	 * TODO output format text/csv/html
 	 */
+	String route = null;
+	boolean summary = false;
 	i = 0;
 	while (i < args.length) {
 	    if ("-s".equals(args[i])) {

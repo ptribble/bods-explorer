@@ -176,12 +176,11 @@ public final class ReadAll {
     }
 
     public static void main(final String[] args) throws Exception {
-	String fname = null;
-	boolean havewhat = false;
 	/*
 	 * Two passes over the arguments. In the first pass we just look
 	 * for the mandatory directory name.
 	 */
+	String fname = null;
 	int i = 0;
 	while (i < args.length) {
 	    if ("-help".equals(args[i]) || "--help".equals(args[i])) {
@@ -217,6 +216,7 @@ public final class ReadAll {
 	 * -h prints stop counts per hour
 	 * -ho prints stop counts per hour for the given operator
 	 */
+	boolean havewhat = false;
 	i = 0;
 	while (i < args.length) {
 	    if ("-r".equals(args[i])) {
