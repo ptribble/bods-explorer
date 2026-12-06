@@ -39,7 +39,7 @@ To show departures by hour
 
 ./timetable -R east_anglia -D 20261123 all -h
 
-To show departures by hour for Staegcoach East (OP118)
+To show departures by hour for Stagecoach East (OP118)
 
 ./timetable -R east_anglia -D 20261123 all -ho OP118
 

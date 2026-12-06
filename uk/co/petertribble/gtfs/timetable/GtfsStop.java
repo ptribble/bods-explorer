@@ -15,6 +15,8 @@
 
 package uk.co.petertribble.gtfs.timetable;
 
+import uk.co.petertribble.gtfs.util.SimplePoint;
+
 /**
  * Represents a bus stop.
  */
@@ -84,6 +86,15 @@ public final class GtfsStop {
 
     public String getPlatformCode() {
 	return platform_code;
+    }
+
+    /**
+     * Return a SimplePoint encoding this stop's location.
+     *
+     * @return a SimplePoint for this stop's location
+     */
+    public SimplePoint getPoint() {
+	return new SimplePoint(stop_id, stop_lat, stop_lon);
     }
 
     @Override

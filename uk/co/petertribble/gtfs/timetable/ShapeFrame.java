@@ -25,10 +25,13 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+
+import uk.co.petertribble.gtfs.util.SimplePoint;
 
 /**
  * The main driver frame for Shape Maps.
@@ -49,11 +52,24 @@ public final class ShapeFrame extends JFrame implements ActionListener {
      * @param shape the shape to draw a map of
      */
     public ShapeFrame(final int nboardSize, final GtfsShape shape) {
+	this(nboardSize, shape, null);
+    }
+
+    /**
+     * Display a new ShapeFrame instance of the given size.
+     *
+     * @param nboardSize the size of the panel
+     * @param shape the shape to draw a map of
+     * @param slist the list of stops
+     */
+    public ShapeFrame(final int nboardSize,
+		      final GtfsShape shape,
+		      final List<SimplePoint> slist) {
 	super("ShapeFrame");
 
 	addWindowListener(new WindowExit());
 
-	setContentPane(new ShapeMap(nboardSize, shape));
+	setContentPane(new ShapeMap(nboardSize, shape, slist));
 
 	final JMenu jmf = new JMenu("File");
 	exitItem = new JMenuItem("Exit", KeyEvent.VK_X);

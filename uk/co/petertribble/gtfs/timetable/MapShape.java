@@ -16,6 +16,10 @@
 package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+import uk.co.petertribble.gtfs.util.SimplePoint;
 
 /**
  * Plots a map of a given shape.
@@ -24,6 +28,7 @@ public final class MapShape {
 
     private ReadShapes shapeReader;
     private ReadTrips tripReader;
+    private File freader;
 
     public MapShape(final String fname) {
 	this(new File(fname));
@@ -32,14 +37,22 @@ public final class MapShape {
     public MapShape(final File f) {
 	shapeReader = new ReadShapes(f);
 	tripReader = new ReadTrips(f);
+	freader = f;
     }
 
     /*
      * Plot the given shape.
      */
     private void plotShape(final String sid) {
+	plotShape(sid, null);
+    }
+
+    /*
+     * Plot the given shape, with stops.
+     */
+    private void plotShape(final String sid, final List<SimplePoint> slist) {
 	final GtfsShape shape = shapeReader.getShape(sid);
-	new ShapeFrame(640, shape);
+	new ShapeFrame(640, shape, slist);
     }
 
     /*
@@ -50,8 +63,21 @@ public final class MapShape {
 	if (trip == null) {
 	    System.err.println("invalid trip");
 	} else {
-	    plotShape(trip.getShape());
+	    plotShape(trip.getShape(), getStopLocations(trip));
 	}
+    }
+
+    /*
+     * Get the locations of the stops for a given trip.
+     */
+    private List<SimplePoint> getStopLocations(final GtfsTrip trip) {
+	final List<SimplePoint> slist = new ArrayList<>();
+	final ReadStopTimes stReader = new ReadStopTimes(freader);
+	final ReadStops stopReader = new ReadStops(freader);
+	for (final GtfsStopTime gst : stReader.getStopTimesForTrip(trip.getTripID()).values()) {
+	    slist.add(stopReader.getStopById(gst.getStopID()).getPoint());
+	}
+	return slist;
     }
 
     private static void usage() {

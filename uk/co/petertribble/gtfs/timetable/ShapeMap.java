@@ -25,7 +25,9 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
+import java.util.List;
 import javax.swing.JPanel;
+
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
 /**
@@ -41,9 +43,14 @@ public final class ShapeMap extends JPanel {
     private final int boardSize;
 
     /**
-     * The size of the map.
+     * The shape to map.
      */
     private final GtfsShape shape;
+
+    /**
+     * The list of stops.
+     */
+    private final List<SimplePoint> stoplist;
 
     /**
      * The min x value.
@@ -71,11 +78,15 @@ public final class ShapeMap extends JPanel {
      *
      * @param nboardSize the size of the board
      * @param nshape the shape to draw a map of
+     * @param slist the list of stops
      */
-    public ShapeMap(final int nboardSize, final GtfsShape nshape) {
+    public ShapeMap(final int nboardSize,
+		    final GtfsShape nshape,
+		    final List<SimplePoint> slist) {
 	super();
 	boardSize = nboardSize;
 	shape = nshape;
+	stoplist = slist;
 
 	final Dimension dboard = new Dimension(boardSize, boardSize);
 	setSize(dboard);
@@ -162,6 +173,20 @@ public final class ShapeMap extends JPanel {
 		// System.out.println(x1 + ", " + y1 + "; " + x2 + ", " + y2);
 	    }
 	    ppoint = point;
+	}
+	// now the stops
+	if (stoplist != null) {
+	    gr2.setPaint(Color.BLUE);
+	    for (final SimplePoint point : stoplist) {
+		/*
+		 * x increases to the right
+		 * y increases downwards
+		 * so plot x-xmin vs ymax -y
+		 */
+		final double x1 = dw * (point.getX() - xmin);
+		final double y1 = dh * (ymax - point.getY());
+		gr2.drawRect((int) x1, (int) y1, 1, 1);
+	    }
 	}
     }
 }
