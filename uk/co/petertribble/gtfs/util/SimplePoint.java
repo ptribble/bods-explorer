@@ -110,6 +110,20 @@ public final class SimplePoint {
 			 + (getY() - sp.getY()) * (getY() - sp.getY()));
     }
 
+    /**
+     * Calculate the distance, in metres, between this SimplePoint and
+     * another point specified by coordinates.
+     *
+     * @param x the x coordinate to measure the distance from.
+     * @param y the y coordinate to measure the distance from.
+     *
+     * @return the distance between the 2 points in metres.
+     */
+    public double distanceFrom(final double x, final double y) {
+	  return Math.sqrt((getX() - x) * (getX() - x)
+			 + (getY() - y) * (getY() - y));
+    }
+
     @Override
     public String toString() {
 	return "[" + latitude + "," + longitude + "]=["

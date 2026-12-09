@@ -16,6 +16,8 @@
 package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 import uk.co.petertribble.gtfs.util.SimplePoint;
 
@@ -36,8 +38,23 @@ public final class MapStops {
 
     private void printAll() {
 	for (final GtfsStop s : stopReader.allStops()) {
-	    printStop(s);
+	    System.out.println(s.getPoint());
 	}
+    }
+
+    private List<GtfsStop> stopsInBox(final double dy1,
+				      final double dy2,
+				      final double dx1,
+				      final double dx2) {
+	final List<GtfsStop> slist = new ArrayList<>();
+	for (final GtfsStop s : stopReader.allStops()) {
+	    final SimplePoint sp = s.getPoint();
+	    if (sp.getY() > dy1 && sp.getY() < dy2
+		    && sp.getX() > dx1 && sp.getX() < dx2) {
+		slist.add(s);
+	    }
+	}
+	return slist;
     }
 
     /*
@@ -57,12 +74,8 @@ public final class MapStops {
 	final double dy2 = sp2.getY();
 	final double dx1 = sp1.getX();
 	final double dx2 = sp2.getX();
-	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = s.getPoint();
-	    if (sp.getY() > dy1 && sp.getY() < dy2
-		    && sp.getX() > dx1 && sp.getX() < dx2) {
-		System.out.println(sp);
-	    }
+	for (final GtfsStop s : stopsInBox(dy1, dy2, dx1, dx2)) {
+	    System.out.println(s.getPoint());
 	}
     }
 
@@ -86,31 +99,77 @@ public final class MapStops {
 	// make more flexible later
 	final int irange = 128;
 	final int[][] values = new int[128][128];
-	for (final GtfsStop s : stopReader.allStops()) {
+	for (final GtfsStop s : stopsInBox(dy1, dy2, dx1, dx2)) {
 	    final SimplePoint sp = s.getPoint();
-	    if (sp.getY() > dy1 && sp.getY() < dy2
-		    && sp.getX() > dx1 && sp.getX() < dx2) {
-		final int ix
-		    = (int) (irange * ((sp.getX() - dx1) / (dx2 - dx1)));
-		final int iy
-		    = (int) (irange * ((sp.getY() - dy1) / (dy2 - dy1)));
-		// System.out.println(iy + " - " + ix);
-		/*
-		 * We think of [latitude,longitude]
-		 * but the graph is [x,y]=[longitude,latitude]
-		 */
-		values[ix][iy]++;
-	    }
+	    final int ix
+		= (int) (irange * ((sp.getX() - dx1) / (dx2 - dx1)));
+	    final int iy
+		= (int) (irange * ((sp.getY() - dy1) / (dy2 - dy1)));
+	    // System.out.println(iy + " - " + ix);
+	    /*
+	     * We think of [latitude,longitude]
+	     * but the graph is [x,y]=[longitude,latitude]
+	     */
+	    values[ix][iy]++;
 	}
 	new HeatFrame(128, 5, 1, values);
     }
 
-    private void printStop(final GtfsStop s) {
-	System.out.println(s.getPoint());
+    /*
+     * Plot the nearness to bus stops inside the given box as a heat map.
+     */
+    private void plotNearness(final String sy1,
+			      final String sy2,
+			      final String sx1,
+			      final String sx2) {
+	/*
+	 * We need the actual positions of the 4 edges, we can get this
+	 * by looking at two opposite corners.
+	 */
+	final SimplePoint sp1 = new SimplePoint("dummy1", sy1, sx1);
+	final SimplePoint sp2 = new SimplePoint("dummy2", sy2, sx2);
+	final double dy1 = sp1.getY();
+	final double dy2 = sp2.getY();
+	final double dx1 = sp1.getX();
+	final double dx2 = sp2.getX();
+	// make more flexible later
+	final int irange = 128;
+	final int[][] values = new int[128][128];
+	final List<GtfsStop> slist = stopsInBox(dy1, dy2, dx1, dx2);
+	for (int ix = 0; ix < irange ; ix++) {
+	    final double dx = dx1 + ix * (dx2 - dx1) / irange;
+	    for (int iy = 0; iy < irange ; iy++) {
+		final double dy = dy1 + iy * (dy2 - dy1) / irange;
+		// FIXME set a sensible value, parametrize this
+		double dsep = 1000.0;
+		for (final GtfsStop s : slist) {
+		    final SimplePoint sp = s.getPoint();
+		    if (sp.getY() > dy - dsep && sp.getY() < dy + dsep
+			&& sp.getX() > dx - dsep && sp.getX() < dx + dsep) {
+			final double dthis = sp.distanceFrom(dx, dy);
+			if (dthis < dsep) {
+			    dsep = dthis;
+			}
+		    }
+		}
+		values[ix][iy] = scaleNearness(dsep);
+	    }
+	}
+	new HeatFrame(128, 6, 0, values);
+    }
+
+    private int scaleNearness(final double d) {
+	if (d < 100.0) {
+	    return 255;
+	} else if (d < 1000.0) {
+	    return (int) (255.0 * ((1000.0 - d) / 900.0));
+	} else {
+	    return 0;
+	}
     }
 
     private static void usage() {
-	System.err.println("Usage: MapStops [-x minlong -X maxlong -y minlat -Y maxlat [-G]] -d dir");
+	System.err.println("Usage: MapStops [-x minlong -X maxlong -y minlat -Y maxlat [-G|-N]] -d dir");
 	System.exit(2);
     }
 
@@ -159,9 +218,11 @@ public final class MapStops {
 	 * -Y - upper edge latitude
 	 *
 	 * -G - plot graph
+	 * -N - plot nearness
 	 */
 	boolean havewhat = false;
 	boolean dograph = false;
+	boolean donear = false;
 	/*
 	 * The possible range of latitude(y) and longitude(x)
 	 */
@@ -205,6 +266,8 @@ public final class MapStops {
 		}
 	    } else if ("-G".equals(args[i])) {
 		dograph = true;
+	    } else if ("-N".equals(args[i])) {
+		donear = true;
 	    } else if ("-d".equals(args[i])) {
 		i++;
 	    }
@@ -214,6 +277,8 @@ public final class MapStops {
 	    if (sy1 != null && sy2 != null & sx1 != null & sx2 != null) {
 		if (dograph) {
 		    mapper.plotBox(sy1, sy2, sx1, sx2);
+		} else if (donear) {
+		    mapper.plotNearness(sy1, sy2, sx1, sx2);
 		} else {
 		    mapper.printBox(sy1, sy2, sx1, sx2);
 		}
