@@ -58,9 +58,7 @@ public final class MapStops {
 	final double dx1 = sp1.getX();
 	final double dx2 = sp2.getX();
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = new SimplePoint(s.getID(),
-						   s.getLat(),
-						   s.getLon());
+	    final SimplePoint sp = s.getPoint();
 	    if (sp.getY() > dy1 && sp.getY() < dy2
 		    && sp.getX() > dx1 && sp.getX() < dx2) {
 		System.out.println(sp);
@@ -89,9 +87,7 @@ public final class MapStops {
 	final int irange = 128;
 	final int[][] values = new int[128][128];
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = new SimplePoint(s.getID(),
-						   s.getLat(),
-						   s.getLon());
+	    final SimplePoint sp = s.getPoint();
 	    if (sp.getY() > dy1 && sp.getY() < dy2
 		    && sp.getX() > dx1 && sp.getX() < dx2) {
 		final int ix
@@ -110,9 +106,7 @@ public final class MapStops {
     }
 
     private void printStop(final GtfsStop s) {
-	final SimplePoint sp
-	    = new SimplePoint(s.getID(), s.getLat(), s.getLon());
-	System.out.println(sp);
+	System.out.println(s.getPoint());
     }
 
     private static void usage() {

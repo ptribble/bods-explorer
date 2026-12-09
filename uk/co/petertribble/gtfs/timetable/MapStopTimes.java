@@ -107,9 +107,7 @@ public final class MapStopTimes {
 	    ? accumulate()
 	    : accumulate(stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = new SimplePoint(s.getID(),
-						   s.getLat(),
-						   s.getLon());
+	    final SimplePoint sp = s.getPoint();
 	    if (sp.getY() > dy1 && sp.getY() < dy2
 		    && sp.getX() > dx1 && sp.getX() < dx2) {
 		if (scount.containsKey(s.getID())) {
@@ -145,9 +143,7 @@ public final class MapStopTimes {
 	    ? accumulate()
 	    : accumulate(stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final SimplePoint sp = new SimplePoint(s.getID(),
-						   s.getLat(),
-						   s.getLon());
+	    final SimplePoint sp = s.getPoint();
 	    if (sp.getY() > dy1 && sp.getY() < dy2
 		    && sp.getX() > dx1 && sp.getX() < dx2) {
 		final int ix
@@ -170,9 +166,7 @@ public final class MapStopTimes {
     }
 
     private void printStop(final GtfsStop s) {
-	final SimplePoint sp
-	    = new SimplePoint(s.getID(), s.getLat(), s.getLon());
-	System.out.println(sp);
+	System.out.println(s.getPoint());
     }
 
     private static void usage() {

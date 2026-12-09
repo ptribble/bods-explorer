@@ -67,11 +67,7 @@ public final class StopSeparation {
      */
     private void initStops() {
 	for (final GtfsStop s : stopReader.allStops()) {
-	    final String sname = s.getID();
-	    final SimplePoint sp = new SimplePoint(sname,
-						   s.getLat(),
-						   s.getLon());
-	    stopMap.put(sname, sp);
+	    stopMap.put(s.getID(), s.getPoint());
 	}
     }
 
