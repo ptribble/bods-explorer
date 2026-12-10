@@ -76,6 +76,23 @@ public final class ReadCalendar {
     }
 
     /**
+     * Get all the calendars for a given date.
+     *
+     * @param ndate the date of interest
+     *
+     * @return a List of all the calendars operational on the given date
+     */
+    public List<GtfsCalendar> calendarsForDate(final String ndate) {
+	final List<GtfsCalendar> dlist = new ArrayList<>();
+	for (final GtfsCalendar r : rlist) {
+	    if (r.runsOn(ndate)) {
+		dlist.add(r);
+	    }
+	}
+	return dlist;
+    }
+
+    /**
      * Get a given calendar.
      *
      * @param id the String id of the desired calendar
@@ -116,8 +133,14 @@ public final class ReadCalendar {
 	System.out.println(r);
     }
 
+    private void printForDate(final String ndate) {
+	for (final GtfsCalendar r : calendarsForDate(ndate)) {
+	    printCalendar(r);
+	}
+    }
+
     private static void usage() {
-	System.err.println("Usage: ReadCalendar [-i id|-s] -d dir");
+	System.err.println("Usage: ReadCalendar [-i id|-s|-t date] -d dir");
 	System.exit(2);
     }
 
@@ -162,6 +185,7 @@ public final class ReadCalendar {
 	 * Lowercase arg selects specific instances.
 	 * -i just the given id
 	 * -s short list, id + days
+	 * -t just those running on the given date
 	 */
 	boolean havewhat = false;
 	i = 0;
@@ -180,6 +204,17 @@ public final class ReadCalendar {
 	    } else if ("-s".equals(args[i])) {
 		reader.printShort();
 		havewhat = true;
+	    } else if ("-t".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing id");
+		    }
+		    reader.printForDate(args[i + 1]);
+		    i++;
+		    havewhat = true;
+		} else {
+		    usage("missing date");
+		}
 	    } else if ("-d".equals(args[i])) {
 		i++;
 	    }

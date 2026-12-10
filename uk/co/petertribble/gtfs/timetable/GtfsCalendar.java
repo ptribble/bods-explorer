@@ -15,6 +15,10 @@
 
 package uk.co.petertribble.gtfs.timetable;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 /**
  * Represents a timetable calendar.
  */
@@ -85,14 +89,100 @@ public final class GtfsCalendar {
 	return sunday;
     }
 
+    /**
+     * Get the start date of this calendar entry.
+     *
+     * @return the start date as a String
+     */
     public String getStartDate() {
 	return start_date;
     }
 
+    /**
+     * Get the end date of this calendar entry.
+     *
+     * @return the end date as a String
+     */
     public String getEndDate() {
 	return end_date;
     }
 
+    /**
+     * Get the start date of this calendar entry.
+     *
+     * @return the start date as a LocalDate
+     */
+    public LocalDate getStartLocalDate() {
+	return LocalDate.parse(start_date, DateTimeFormatter.BASIC_ISO_DATE);
+    }
+
+    /**
+     * Get the end date of this calendar entry.
+     *
+     * @return the end date as a LocalDate
+     */
+    public LocalDate getEndLocalDate() {
+	return LocalDate.parse(end_date, DateTimeFormatter.BASIC_ISO_DATE);
+    }
+
+    /**
+     * Get whether this calendar applies to the given date.
+     *
+     * @param ndate the date in YYYYMMDD format
+     *
+     * @return true if the calendar runs on the given date
+     */
+    public boolean runsOn(final String ndate) {
+	return runsOn(LocalDate.parse(ndate, DateTimeFormatter.BASIC_ISO_DATE));
+    }
+
+    /**
+     * Get whether this calendar applies to the given date.
+     *
+     * @param ndate the date as a LocalDate
+     *
+     * @return true if the calendar runs on the given date
+     */
+    public boolean runsOn(final LocalDate ndate) {
+	if (ndate.isBefore(getStartLocalDate())) {
+	    return false;
+	}
+	if (ndate.isAfter(getEndLocalDate())) {
+	    return false;
+	}
+	boolean bday = false;
+	switch (ndate.getDayOfWeek()) {
+	    case MONDAY:
+	        bday = runsOnMonday();
+	        break;
+	    case TUESDAY:
+	        bday = runsOnTuesday();
+	        break;
+	    case WEDNESDAY:
+	        bday = runsOnWednesday();
+	        break;
+	    case THURSDAY:
+	        bday = runsOnThursday();
+	        break;
+	    case FRIDAY:
+	        bday = runsOnFriday();
+	        break;
+	    case SATURDAY:
+	        bday = runsOnSaturday();
+	        break;
+	    case SUNDAY:
+	        bday = runsOnSunday();
+	        break;
+	}
+	return bday;
+    }
+
+    /**
+     * Give a textual representation of the days this calendar is valid for,
+     * with each day represented by 2 letters.
+     *
+     * @return a description of the days this calendar runs
+     */
     public String daysRunning() {
 	final StringBuilder sb = new StringBuilder();
 	if (monday) {
