@@ -42,10 +42,12 @@ public final class ReadTrips {
 	= Pattern.compile(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
     private List<GtfsTrip> slist = new ArrayList<>();
+
     /**
      * A Map of trip_id to the trip.
      */
     private Map<String, GtfsTrip> smap = new HashMap<>();
+
     /**
      * A Map of routes with the List of trips for each route.
      */
@@ -88,6 +90,39 @@ public final class ReadTrips {
      */
     public List<GtfsTrip> allTrips() {
 	return slist;
+    }
+
+    /**
+     * Get the trips that run on the given date.
+     *
+     * @param ndate the date of interest
+     * @param calendarReader for the source of calendars
+     *
+     * @return the matching list of trips
+     */
+    public List<GtfsTrip> getTripsOn(final String ndate,
+				     final ReadCalendar calendarReader) {
+	/*
+	 * First get the list of calendars matching the date. All we
+	 * want to know is whether the service_id of the trip matches
+	 * the name of the calendar entry, so save into a list and use
+	 * presence to check validity.
+	 */
+	final List<String> calmap = new ArrayList<>();
+	for (GtfsCalendar cal : calendarReader.calendarsForDate(ndate)) {
+	    calmap.add(cal.getID());
+	}
+	/*
+	 * Now loop over all trips, if the trip's service_id is in
+	 * the above list then it runs on that day.
+	 */
+	final List<GtfsTrip> dlist = new ArrayList<>();
+	for (final GtfsTrip t : slist) {
+	    if (calmap.contains(t.getServiceID())) {
+		dlist.add(t);
+	    }
+	}
+	return dlist;
     }
 
     /**

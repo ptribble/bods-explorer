@@ -17,6 +17,7 @@ package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 
@@ -37,6 +38,7 @@ public final class StopSeparation {
      */
     private static final int NBINS = 100;
 
+    private ReadCalendar calendarReader;
     private ReadRoutes routeReader;
     private ReadStops stopReader;
     private ReadStopTimes stopTimeReader;
@@ -54,6 +56,7 @@ public final class StopSeparation {
     }
 
     public StopSeparation(final File f) {
+	calendarReader = new ReadCalendar(f);
 	routeReader = new ReadRoutes(f);
 	stopReader = new ReadStops(f);
 	stopTimeReader = new ReadStopTimes(f);
@@ -83,8 +86,8 @@ public final class StopSeparation {
      *
      * Output is distance in column 1, frequency in column 2.
      */
-    private void printSeparation() {
-	for (final GtfsTrip t : tripReader.allTrips()) {
+    private void printSeparation(final String ndate) {
+	for (final GtfsTrip t : tripReader.getTripsOn(ndate, calendarReader)) {
 	    countSeparations(t);
 	}
 	for (int i = 0; i < NBINS; i++) {
@@ -97,8 +100,10 @@ public final class StopSeparation {
      *
      * Output is distance in column 1, frequency in column 2.
      */
-    private void printRouteSeparation(final String route) {
-	for (final GtfsTrip t : tripReader.getTripsForRoute(route)) {
+    private void printRouteSeparation(final String route, final String ndate) {
+	List<GtfsTrip> tlist = tripReader.getTripsForRoute(route);
+	tlist.retainAll(tripReader.getTripsOn(ndate, calendarReader));
+	for (final GtfsTrip t : tlist) {
 	    countSeparations(t);
 	}
 	for (int i = 0; i < NBINS; i++) {
@@ -112,9 +117,12 @@ public final class StopSeparation {
      *
      * Output is distance in column 1, frequency in column 2.
      */
-    private void printOperSeparation(final String opname) {
+    private void printOperSeparation(final String opname, final String ndate) {
+	List<GtfsTrip> goodtrips = tripReader.getTripsOn(ndate, calendarReader);
 	for (final GtfsRoute r : routeReader.getOperatorRoutes(opname)) {
-	    for (final GtfsTrip t : tripReader.getTripsForRoute(r.getID())) {
+	    List<GtfsTrip> tlist = tripReader.getTripsForRoute(r.getID());
+	    tlist.retainAll(goodtrips);
+	    for (final GtfsTrip t : tlist) {
 		countSeparations(t);
 	    }
 	}
@@ -187,10 +195,14 @@ public final class StopSeparation {
 	 * In the second pass we look for what to print. Skip the -d
 	 * we handled earlier.
 	 *
+	 * Mandatory:
+	 * -t show for this date
+	 *
 	 * Lowercase arg selects specific instances.
 	 * -o the operator to show
 	 * -r the route to show
 	 */
+	String ndate = null;
 	String route = null;
 	String opname = null;
 	i = 0;
@@ -215,17 +227,30 @@ public final class StopSeparation {
 		} else {
 		    usage("missing route");
 		}
+	    } else if ("-t".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing date");
+		    }
+		    ndate = args[i + 1];
+		    i++;
+		} else {
+		    usage("missing date");
+		}
 	    } else if ("-d".equals(args[i])) {
 		i++;
 	    }
 	    i++;
 	}
+	if (ndate == null) {
+	    usage("-t date is required");
+	}
 	if (route != null) {
-	    reader.printRouteSeparation(route);
+	    reader.printRouteSeparation(route, ndate);
 	} else if (opname != null) {
-	    reader.printOperSeparation(opname);
+	    reader.printOperSeparation(opname, ndate);
 	} else {
-	    reader.printSeparation();
+	    reader.printSeparation(ndate);
 	}
     }
 }

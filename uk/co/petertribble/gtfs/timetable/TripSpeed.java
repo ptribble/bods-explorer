@@ -16,6 +16,7 @@
 package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
+import java.util.List;
 import java.util.SortedMap;
 
 /**
@@ -23,6 +24,7 @@ import java.util.SortedMap;
  */
 public final class TripSpeed {
 
+    private ReadCalendar calendarReader;
     private ReadRoutes routeReader;
     private ReadShapes shapeReader;
     private ReadStopTimes stopTimeReader;
@@ -33,6 +35,7 @@ public final class TripSpeed {
     }
 
     public TripSpeed(final File f) {
+	calendarReader = new ReadCalendar(f);
 	routeReader = new ReadRoutes(f);
 	shapeReader = new ReadShapes(f);
 	stopTimeReader = new ReadStopTimes(f);
@@ -40,28 +43,32 @@ public final class TripSpeed {
     }
 
     /*
-     * Prints out the speeds of all trips.
+     * Prints out the speeds of all trips on the given date.
      */
-    private void printSpeeds() {
-	for (final GtfsTrip t : tripReader.allTrips()) {
+    private void printSpeeds(final String ndate) {
+	for (final GtfsTrip t : tripReader.getTripsOn(ndate, calendarReader)) {
 	    printSpeed(t);
 	}
     }
 
     /*
-     * Prints out the speeds of the trips run by the given operator.
+     * Prints out the speeds of the trips run by the given operator
+     * on the given date.
      */
-    private void printOperSpeeds(final String opname) {
+    private void printOperSpeeds(final String opname, final String ndate) {
 	for (final GtfsRoute r : routeReader.getOperatorRoutes(opname)) {
-	    printRouteSpeeds(r.getID());
+	    printRouteSpeeds(r.getID(), ndate);
 	}
     }
 
     /*
-     * Prints out the speeds of the trips along the given route.
+     * Prints out the speeds of the trips along the given route that operates
+     * on the give ndate.
      */
-    private void printRouteSpeeds(final String route) {
-	for (final GtfsTrip t : tripReader.getTripsForRoute(route)) {
+    private void printRouteSpeeds(final String route, final String ndate) {
+	List<GtfsTrip> tlist = tripReader.getTripsForRoute(route);
+	tlist.retainAll(tripReader.getTripsOn(ndate, calendarReader));
+	for (final GtfsTrip t : tlist) {
 	    printSpeed(t);
 	}
     }
@@ -97,7 +104,7 @@ public final class TripSpeed {
     }
 
     private static void usage() {
-	System.err.println("Usage: TripSpeed [-o opname|-r route] -d dir");
+	System.err.println("Usage: TripSpeed [-o opname|-r route] -t date -d dir");
 	System.exit(2);
     }
 
@@ -139,10 +146,14 @@ public final class TripSpeed {
 	 * In the second pass we look for what to print. Skip the -d
 	 * we handled earlier.
 	 *
+	 * Mandatory:
+	 * -t show for this date
+	 *
 	 * Lowercase arg selects specific instances.
 	 * -o the operator to show
 	 * -r the route to show
 	 */
+	String ndate = null;
 	String route = null;
 	String opname = null;
 	i = 0;
@@ -167,17 +178,30 @@ public final class TripSpeed {
 		} else {
 		    usage("missing route");
 		}
+	    } else if ("-t".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing date");
+		    }
+		    ndate = args[i + 1];
+		    i++;
+		} else {
+		    usage("missing date");
+		}
 	    } else if ("-d".equals(args[i])) {
 		i++;
 	    }
 	    i++;
 	}
+	if (ndate == null) {
+	    usage("-t date is required");
+	}
 	if (route != null) {
-	    reader.printRouteSpeeds(route);
+	    reader.printRouteSpeeds(route, ndate);
 	} else if (opname != null) {
-	    reader.printOperSpeeds(opname);
+	    reader.printOperSpeeds(opname, ndate);
 	} else {
-	    reader.printSpeeds();
+	    reader.printSpeeds(ndate);
 	}
     }
 }
