@@ -66,7 +66,7 @@ public final class TripSpeed {
      * on the give ndate.
      */
     private void printRouteSpeeds(final String route, final String ndate) {
-	List<GtfsTrip> tlist = tripReader.getTripsForRoute(route);
+	final List<GtfsTrip> tlist = tripReader.getTripsForRoute(route);
 	tlist.retainAll(tripReader.getTripsOn(ndate, calendarReader));
 	for (final GtfsTrip t : tlist) {
 	    printSpeed(t);

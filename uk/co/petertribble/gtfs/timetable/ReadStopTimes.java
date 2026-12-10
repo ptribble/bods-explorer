@@ -88,12 +88,24 @@ public final class ReadStopTimes {
     }
 
     /**
-     * Get all the stoptimes for a given trip.
+     * Get the stoptimes for a given trip.
      *
      * @param trip the name of the desired trip
      *
      * @return the List of stoptimes on the given trip, or null if there is no
      *     such trip
+     */
+    public List<GtfsStopTime> getStopTimes(final String trip) {
+	return smap.get(trip);
+    }
+
+    /**
+     * Get all the stoptimes for a given trip.
+     *
+     * @param trip the name of the desired trip
+     *
+     * @return the Map of stoptimes on the given trip, keyed by stop sequence,
+     *     or null if there is no such trip
      */
     public SortedMap<Integer, GtfsStopTime> getStopTimesForTrip(final String trip) {
 	final SortedMap<Integer, GtfsStopTime> pmap = new TreeMap<>();

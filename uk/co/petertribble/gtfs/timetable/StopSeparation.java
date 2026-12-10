@@ -101,7 +101,7 @@ public final class StopSeparation {
      * Output is distance in column 1, frequency in column 2.
      */
     private void printRouteSeparation(final String route, final String ndate) {
-	List<GtfsTrip> tlist = tripReader.getTripsForRoute(route);
+	final List<GtfsTrip> tlist = tripReader.getTripsForRoute(route);
 	tlist.retainAll(tripReader.getTripsOn(ndate, calendarReader));
 	for (final GtfsTrip t : tlist) {
 	    countSeparations(t);
@@ -118,9 +118,10 @@ public final class StopSeparation {
      * Output is distance in column 1, frequency in column 2.
      */
     private void printOperSeparation(final String opname, final String ndate) {
-	List<GtfsTrip> goodtrips = tripReader.getTripsOn(ndate, calendarReader);
+	final List<GtfsTrip> goodtrips
+	    = tripReader.getTripsOn(ndate, calendarReader);
 	for (final GtfsRoute r : routeReader.getOperatorRoutes(opname)) {
-	    List<GtfsTrip> tlist = tripReader.getTripsForRoute(r.getID());
+	    final List<GtfsTrip> tlist = tripReader.getTripsForRoute(r.getID());
 	    tlist.retainAll(goodtrips);
 	    for (final GtfsTrip t : tlist) {
 		countSeparations(t);

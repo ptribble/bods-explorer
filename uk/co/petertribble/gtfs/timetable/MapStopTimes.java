@@ -16,7 +16,9 @@
 package uk.co.petertribble.gtfs.timetable;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import uk.co.petertribble.gtfs.util.SimplePoint;
@@ -27,24 +29,43 @@ import uk.co.petertribble.gtfs.util.SimpleTimes;
  */
 public final class MapStopTimes {
 
+    private ReadCalendar calendarReader;
     private ReadStops stopReader;
     private ReadStopTimes stopTimesReader;
+    private ReadTrips tripReader;
 
     public MapStopTimes(final String fname) {
 	this(new File(fname));
     }
 
     public MapStopTimes(final File f) {
+	calendarReader = new ReadCalendar(f);
 	stopReader = new ReadStops(f);
 	stopTimesReader = new ReadStopTimes(f);
+	tripReader = new ReadTrips(f);
+    }
+
+    /*
+     * Get the valid stop times
+     */
+    private List<GtfsStopTime> getStopTimes(final String ndate) {
+	/*
+	 * Get the list of valid trips, and pull the list of stoptimes
+	 * for that trip into the new list.
+	 */
+	final List<GtfsStopTime> stlist = new ArrayList<>();
+	for (final GtfsTrip t : tripReader.getTripsOn(ndate, calendarReader)) {
+	    stlist.addAll(stopTimesReader.getStopTimes(t.getTripID()));
+	}
+	return stlist;
     }
 
     /*
      * Accumulate the number of times a stop is used.
      */
-    private Map<String, Integer> accumulate() {
+    private Map<String, Integer> accumulate(final String ndate) {
 	final Map<String, Integer> counter = new HashMap<>();
-	for (final GtfsStopTime st : stopTimesReader.allStopTimes()) {
+	for (final GtfsStopTime st : getStopTimes(ndate)) {
 	    final String s = st.getStopID();
 	    Integer ii = counter.containsKey(s)
 		? counter.get(s)
@@ -58,12 +79,13 @@ public final class MapStopTimes {
     /*
      * Accumulate the number of times a stop is used between the given times.
      */
-    private Map<String, Integer> accumulate(final String ltime,
+    private Map<String, Integer> accumulate(final String ndate,
+					    final String ltime,
 					    final String htime) {
 	final int lsecs = SimpleTimes.toSeconds(ltime);
 	final int hsecs = SimpleTimes.toSeconds(htime);
 	final Map<String, Integer> counter = new HashMap<>();
-	for (final GtfsStopTime st : stopTimesReader.allStopTimes()) {
+	for (final GtfsStopTime st : getStopTimes(ndate)) {
 	    // arrival or departure time?
 	    if (st.departsBetween(lsecs, hsecs)) {
 		final String s = st.getStopID();
@@ -87,7 +109,8 @@ public final class MapStopTimes {
      * Print out all the bus stops inside the given box.
      * Includes the number of times it's stopped at.
      */
-    private void printBox(final String sy1,
+    private void printBox(final String ndate,
+			  final String sy1,
 			  final String sy2,
 			  final String sx1,
 			  final String sx2,
@@ -104,8 +127,8 @@ public final class MapStopTimes {
 	final double dx1 = sp1.getX();
 	final double dx2 = sp2.getX();
 	final Map<String, Integer> scount = (stime == null && etime == null)
-	    ? accumulate()
-	    : accumulate(stime, etime);
+	    ? accumulate(ndate)
+	    : accumulate(ndate, stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
 	    final SimplePoint sp = s.getPoint();
 	    if (sp.getY() > dy1 && sp.getY() < dy2
@@ -120,7 +143,8 @@ public final class MapStopTimes {
     /*
      * Plot the density of bus stops inside the given box as a heat map.
      */
-    private void plotBox(final String sy1,
+    private void plotBox(final String ndate,
+			 final String sy1,
 			 final String sy2,
 			 final String sx1,
 			 final String sx2,
@@ -140,8 +164,8 @@ public final class MapStopTimes {
 	final int irange = 128;
 	final int[][] values = new int[128][128];
 	final Map<String, Integer> scount = (stime == null && etime == null)
-	    ? accumulate()
-	    : accumulate(stime, etime);
+	    ? accumulate(ndate)
+	    : accumulate(ndate, stime, etime);
 	for (final GtfsStop s : stopReader.allStops()) {
 	    final SimplePoint sp = s.getPoint();
 	    if (sp.getY() > dy1 && sp.getY() < dy2
@@ -213,6 +237,10 @@ public final class MapStopTimes {
 	 * Note that the values could be negative (for anything west of
 	 * greenwich or south of the equator).
 	 *
+	 * Mandatory:
+	 * -n show for this date
+	 *
+	 * Optional:
 	 * -x - left edge longitude
 	 * -X - right edge longitude
 	 * -y - lower edge latitude
@@ -236,6 +264,10 @@ public final class MapStopTimes {
 	 */
 	String stime = null;
 	String etime = null;
+	/*
+	 * The date of interest.
+	 */
+	String ndate = null;
 	i = 0;
 	while (i < args.length) {
 	    if ("-y".equals(args[i])) {
@@ -286,6 +318,16 @@ public final class MapStopTimes {
 		} else {
 		    usage("missing tmax");
 		}
+	    } else if ("-n".equals(args[i])) {
+		if (i + 1 < args.length) {
+		    if (args[i + 1].startsWith("-")) {
+			usage("missing date");
+		    }
+		    ndate = args[i + 1];
+		    i++;
+		} else {
+		    usage("missing date");
+		}
 	    } else if ("-G".equals(args[i])) {
 		dograph = true;
 	    } else if ("-d".equals(args[i])) {
@@ -294,11 +336,14 @@ public final class MapStopTimes {
 	    i++;
 	}
 	if (havewhat) {
+	    if (ndate == null) {
+		usage("-n date is required");
+	    }
 	    if (sy1 != null && sy2 != null & sx1 != null & sx2 != null) {
 		if (dograph) {
-		    mapper.plotBox(sy1, sy2, sx1, sx2, stime, etime);
+		    mapper.plotBox(ndate, sy1, sy2, sx1, sx2, stime, etime);
 		} else {
-		    mapper.printBox(sy1, sy2, sx1, sx2, stime, etime);
+		    mapper.printBox(ndate, sy1, sy2, sx1, sx2, stime, etime);
 		}
 	    } else {
 		usage("missing range");
