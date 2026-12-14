@@ -194,7 +194,7 @@ public final class MapStopTimes {
     }
 
     private static void usage() {
-	System.err.println("Usage: MapStops [-x minlong -X maxlong -y minlat -Y maxlat [-t starttime -T endtime] [-G]] -d dir");
+	System.err.println("Usage: MapStopTimes [-x minlong -X maxlong -y minlat -Y maxlat [-t starttime -T endtime] [-G]] -n date -d dir");
 	System.exit(2);
     }
 
