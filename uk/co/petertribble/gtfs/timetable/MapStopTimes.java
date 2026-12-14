@@ -61,6 +61,42 @@ public final class MapStopTimes {
     }
 
     /*
+     * Get the earliest time the stops are used.
+     */
+    private Map<String, Integer> firstTime(final String ndate) {
+	final Map<String, Integer> counter = new HashMap<>();
+	for (final GtfsStopTime st : getStopTimes(ndate)) {
+	    final String s = st.getStopID();
+	    Integer ii = counter.containsKey(s)
+		? counter.get(s)
+		: Integer.valueOf(100000);
+	    if (st.getArrivalSecs() < ii) {
+		ii = st.getArrivalSecs();
+	    }
+	    counter.put(s, ii);
+	}
+	return counter;
+    }
+
+    /*
+     * Get the latest time the stops are used.
+     */
+    private Map<String, Integer> lastTime(final String ndate) {
+	final Map<String, Integer> counter = new HashMap<>();
+	for (final GtfsStopTime st : getStopTimes(ndate)) {
+	    final String s = st.getStopID();
+	    Integer ii = counter.containsKey(s)
+		? counter.get(s)
+		: Integer.valueOf(0);
+	    if (st.getArrivalSecs() > ii) {
+		ii = st.getArrivalSecs();
+	    }
+	    counter.put(s, ii);
+	}
+	return counter;
+    }
+
+    /*
      * Accumulate the number of times a stop is used.
      */
     private Map<String, Integer> accumulate(final String ndate) {
@@ -141,6 +177,52 @@ public final class MapStopTimes {
     }
 
     /*
+     * Print out all the bus stops inside the given box.
+     * Includes the first and last service time.
+     * Output is
+     * ID count @ start - end = duration
+     */
+    private void printHoursBox(final String ndate,
+			       final String sy1,
+			       final String sy2,
+			       final String sx1,
+			       final String sx2) {
+	/*
+	 * We need the actual positions of the 4 edges, we can get this
+	 * by looking at two opposite corners.
+	 */
+	final SimplePoint sp1 = new SimplePoint("dummy1", sy1, sx1);
+	final SimplePoint sp2 = new SimplePoint("dummy2", sy2, sx2);
+	final double dy1 = sp1.getY();
+	final double dy2 = sp2.getY();
+	final double dx1 = sp1.getX();
+	final double dx2 = sp2.getX();
+	final Map<String, Integer> tfirst = firstTime(ndate);
+	final Map<String, Integer> tlast = lastTime(ndate);
+	final Map<String, Integer> scount = accumulate(ndate);
+	for (final GtfsStop s : stopReader.allStops()) {
+	    final SimplePoint sp = s.getPoint();
+	    if (sp.getY() > dy1 && sp.getY() < dy2
+		    && sp.getX() > dx1 && sp.getX() < dx2) {
+		if (tfirst.containsKey(s.getID())) {
+		    final int is = tfirst.get(s.getID());
+		    final int il = tlast.get(s.getID());
+		    final int id = il - is;
+		    System.out.println(s.getID()
+				       + " "
+				       + scount.get(s.getID())
+				       + " @ "
+				       + is
+				       + " - "
+				       + il
+				       + " = "
+				       + id);
+		}
+	    }
+	}
+    }
+
+    /*
      * Plot the density of bus stops inside the given box as a heat map.
      */
     private void plotBox(final String ndate,
@@ -194,7 +276,7 @@ public final class MapStopTimes {
     }
 
     private static void usage() {
-	System.err.println("Usage: MapStopTimes [-x minlong -X maxlong -y minlat -Y maxlat [-t starttime -T endtime] [-G]] -n date -d dir");
+	System.err.println("Usage: MapStopTimes [-x minlong -X maxlong -y minlat -Y maxlat [-t starttime -T endtime] [-G|-H]] -n date -d dir");
 	System.exit(2);
     }
 
@@ -249,9 +331,11 @@ public final class MapStopTimes {
 	 * -T - end time
 	 *
 	 * -G - plot graph
+	 * -H - print operating hours
 	 */
 	boolean havewhat = false;
 	boolean dograph = false;
+	boolean dohours = false;
 	/*
 	 * The possible range of latitude(y) and longitude(x)
 	 */
@@ -330,6 +414,8 @@ public final class MapStopTimes {
 		}
 	    } else if ("-G".equals(args[i])) {
 		dograph = true;
+	    } else if ("-H".equals(args[i])) {
+		dohours = true;
 	    } else if ("-d".equals(args[i])) {
 		i++;
 	    }
@@ -342,6 +428,8 @@ public final class MapStopTimes {
 	    if (sy1 != null && sy2 != null & sx1 != null & sx2 != null) {
 		if (dograph) {
 		    mapper.plotBox(ndate, sy1, sy2, sx1, sx2, stime, etime);
+		} else if (dohours) {
+		    mapper.printHoursBox(ndate, sy1, sy2, sx1, sx2);
 		} else {
 		    mapper.printBox(ndate, sy1, sy2, sx1, sx2, stime, etime);
 		}
