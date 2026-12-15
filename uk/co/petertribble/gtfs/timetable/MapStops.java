@@ -136,9 +136,9 @@ public final class MapStops {
 	final int irange = 128;
 	final int[][] values = new int[128][128];
 	final List<GtfsStop> slist = stopsInBox(dy1, dy2, dx1, dx2);
-	for (int ix = 0; ix < irange ; ix++) {
+	for (int ix = 0; ix < irange; ix++) {
 	    final double dx = dx1 + ix * (dx2 - dx1) / irange;
-	    for (int iy = 0; iy < irange ; iy++) {
+	    for (int iy = 0; iy < irange; iy++) {
 		final double dy = dy1 + iy * (dy2 - dy1) / irange;
 		// FIXME set a sensible value, parametrize this
 		double dsep = 1000.0;

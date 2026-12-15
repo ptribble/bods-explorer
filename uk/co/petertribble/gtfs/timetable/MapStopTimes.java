@@ -69,7 +69,7 @@ public final class MapStopTimes {
 	    final String s = st.getStopID();
 	    Integer ii = counter.containsKey(s)
 		? counter.get(s)
-		: Integer.valueOf(100000);
+		: Integer.valueOf(100_000);
 	    if (st.getArrivalSecs() < ii) {
 		ii = st.getArrivalSecs();
 	    }

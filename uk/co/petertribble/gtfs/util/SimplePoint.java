@@ -120,7 +120,7 @@ public final class SimplePoint {
      * @return the distance between the 2 points in metres.
      */
     public double distanceFrom(final double x, final double y) {
-	  return Math.sqrt((getX() - x) * (getX() - x)
+	return Math.sqrt((getX() - x) * (getX() - x)
 			 + (getY() - y) * (getY() - y));
     }
 

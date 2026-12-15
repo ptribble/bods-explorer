@@ -109,7 +109,7 @@ public final class ReadTrips {
 	 * presence to check validity.
 	 */
 	final List<String> calmap = new ArrayList<>();
-	for (GtfsCalendar cal : calendarReader.calendarsForDate(ndate)) {
+	for (final GtfsCalendar cal : calendarReader.calendarsForDate(ndate)) {
 	    calmap.add(cal.getID());
 	}
 	/*
